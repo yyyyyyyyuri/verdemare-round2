@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Verdemare · Solo session · mobile</title>
+<title>Verdemare · Solo session</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&amp;family=Barlow:wght@400;500;600;700&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap">
 <style>
 body{margin:0}
@@ -26,8 +26,11 @@ a{color:#eef3ef}a:hover{color:#ffffff}
 .get{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
 .get img{width:100%;height:440px;object-fit:cover;border-radius:24px}
 .get b{display:block;font:700 19px/1.2 Barlow,sans-serif;color:#eef3ef;margin-bottom:4px}
+.vrow{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding-top:12px;border-top:1.5px solid rgba(14,43,34,.22)}
+.pp{font:600 13px/1.4 "Barlow Semi Condensed",sans-serif;letter-spacing:.03em}
 </style>
 <style>html,body{background:#0a211a}</style>
+<script src="assets/morphdom-umd.min.js"></script>
 </head>
 <body>
 <div id="vm-root" style="width:100%;max-width:440px;margin:0 auto;min-height:100vh;background:#0e2b22;color:#eef3ef;font-family:Barlow,sans-serif;display:flex;flex-direction:column;overflow:hidden">
@@ -71,7 +74,7 @@ a{color:#eef3ef}a:hover{color:#ffffff}
   <section style="flex:none;padding:56px 16px 0">
     <div style="display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;padding:16px;border-radius:20px;background:#1b5a37">
       <img src="assets/8aac8b9f81e7a4e1afa2dd53b3a341ac.jpg" alt="" aria-hidden="true" style="width:72px;height:72px;object-fit:cover;border-radius:14px">
-      <p class="p" style="font-size:16px;color:#e3eee7">Kids welcome: you watch from the beach, I'm in the water with them. <a href="#" style="color:#eef3ef;font-weight:600;text-decoration-color:#e6782a;text-underline-offset:3px">Gift voucher</a></p>
+      <p class="p" style="font-size:16px;color:#e3eee7">Kids welcome: you watch from the beach, I'm in the water with them. <a href="gift.html" style="color:#eef3ef;font-weight:600;text-decoration-color:#e6782a;text-underline-offset:3px">Gift voucher</a></p>
     </div>
   </section>
 
@@ -79,10 +82,12 @@ a{color:#eef3ef}a:hover{color:#ffffff}
     <canvas data-caustic="" class="wtr" aria-hidden="true"></canvas>
     <div style="position:relative;padding:44px 16px 40px;display:flex;flex-direction:column;gap:16px">
       <h2 class="h2" style="color:#0e2b22">Build your quote</h2>
-      <div role="tablist" aria-label="Session type" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:#0e2b22;border-radius:16px;padding:5px">
-        <button role="tab" aria-selected="true" style="min-height:48px;border:0;border-radius:12px;background:#eef3ef;color:#0e2b22;font:700 12px/1.1 'Unbounded',sans-serif;text-transform:uppercase">Photo</button>
-        <button role="tab" aria-selected="false" style="min-height:48px;border:0;border-radius:12px;background:transparent;color:#eef3ef;font:700 12px/1.1 'Unbounded',sans-serif;text-transform:uppercase">Video</button>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+        <button type="button" onClick="{{pickPhoto}}" aria-expanded="{{photoOpen}}" style="{{photoStyle}}"><span style="display:flex;justify-content:space-between;align-items:center;width:100%"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="9" width="24" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"></rect><circle cx="15" cy="17" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"></circle><path d="M10 9l2-3h6l2 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path></svg><span style="font:800 18px/1 'Unbounded',sans-serif">{{photoChev}}</span></span><span style="font:800 20px/1 'Unbounded',sans-serif;text-transform:uppercase;letter-spacing:-.02em">Photos</span><span style="font:600 14px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.04em">from <b style="font:900 18px/1 'Unbounded',sans-serif;letter-spacing:-.03em">60€</b></span></button>
+        <button type="button" onClick="{{pickVideo}}" aria-expanded="{{videoOpen}}" style="{{videoStyle}}"><span style="display:flex;justify-content:space-between;align-items:center;width:100%"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="8" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"></rect><path d="M20 13l7-4v12l-7-4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path></svg><span style="font:800 18px/1 'Unbounded',sans-serif">{{videoChev}}</span></span><span style="font:800 20px/1 'Unbounded',sans-serif;text-transform:uppercase;letter-spacing:-.02em">Videos</span><span style="font:600 14px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.04em">from <b style="font:900 18px/1 'Unbounded',sans-serif;letter-spacing:-.03em">70€</b></span></button>
       </div>
+      <sc-if value="{{closed}}" hint-placeholder-val="{{ true }}"><p style="margin:0;font:500 15px/1.4 Barlow,sans-serif;color:#0e2b22">Tap one to see the options, extras and your total.</p></sc-if>
+      <sc-if value="{{showPhoto}}" hint-placeholder-val="{{ false }}">
       <button class="opt" aria-pressed="true" style="background:#0e2b22;color:#eef3ef;box-shadow:inset 0 0 0 3px #eef3ef">
         <span style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font:700 19px/1.2 Barlow,sans-serif">Surf photos · 1 hour</span><span style="font:900 28px/1 'Unbounded',sans-serif;color:#e6782a;letter-spacing:-.03em">60€</span></span>
         <span style="font-size:15px;line-height:1.45;color:#d6e2da">Your waves from the water, selected and edited, in 48 hours.</span>
@@ -91,13 +96,23 @@ a{color:#eef3ef}a:hover{color:#ffffff}
         <span style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font:700 19px/1.2 Barlow,sans-serif">Surf + lifestyle · 1h30</span><span style="font:900 28px/1 'Unbounded',sans-serif;color:#e6782a;letter-spacing:-.03em">140€</span></span>
         <span style="font-size:15px;line-height:1.45;color:#d6e2da">After the surf, 30 more minutes in and out of the water: portraits, with your board, on the beach, in the lineup.</span>
       </button>
+      </sc-if>
+      <sc-if value="{{showVideo}}" hint-placeholder-val="{{ false }}">
+      <div style="padding:16px 18px;border-radius:20px;border:2px solid #0e2b22;display:flex;flex-direction:column;gap:14px">
+        <span style="font:700 17px/1.2 Barlow,sans-serif">Video · 1 hour</span>
+        <div class="vrow"><span style="font:500 16px/1.35 Barlow,sans-serif">Edited reel + all clips · 1 hour<br><span style="font-size:14px">A reel of about 1 minute, ready to post, plus every clip of your waves.</span></span><span style="flex:none;text-align:right"><span style="display:block;font:900 22px/1 'Unbounded',sans-serif;letter-spacing:-.03em">100€</span></span></div>
+        <div class="vrow"><span style="font:500 16px/1.35 Barlow,sans-serif">Clips only, no edit · 1 hour<br><span style="font-size:14px">Every clip of your waves, as filmed. You edit them yourself.</span></span><span style="flex:none;text-align:right"><span style="display:block;font:900 22px/1 'Unbounded',sans-serif;letter-spacing:-.03em">70€</span></span></div>
+      </div>
+      </sc-if>
+      <sc-if value="{{expanded}}" hint-placeholder-val="{{ false }}">
       <div class="fld"><label for="r2-time">Extra time</label><select id="r2-time"><option>No extra time (1 hour)</option><option>+30 min (1h30) · +25€</option><option>+1 hour (2 hours) · +50€</option></select></div>
       <div class="fld"><label for="r2-where">Where</label><select id="r2-where"><option>Peniche and Baleal</option><option>Ericeira or Nazaré · +25€</option></select></div>
       <div style="margin-top:6px;padding:20px 18px;border-radius:22px;background:#0e2b22;color:#eef3ef;display:flex;flex-direction:column;gap:14px">
-        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 17px/1 Barlow,sans-serif">Total</span><span style="font:900 52px/1 'Unbounded',sans-serif;letter-spacing:-.05em;color:#e6782a">60€</span></div>
-        <a href="#" class="btn" style="background:#e6782a;color:#0e2b22">Book now · 50% deposit</a>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 17px/1 Barlow,sans-serif">Total</span><span style="font:900 52px/1 'Unbounded',sans-serif;letter-spacing:-.05em;color:#e6782a">{{total}}€</span></div>
+        <a href="booking.html" class="btn" style="background:#e6782a;color:#0e2b22">Book now · 50% deposit</a>
         <p style="margin:0;font:400 14px/1.45 Barlow,sans-serif;color:#d6e2da">The rest after the session, from your online gallery. We pick the day together from the forecast.</p>
       </div>
+      </sc-if>
     </div>
   </section>
 
@@ -111,43 +126,76 @@ a{color:#eef3ef}a:hover{color:#ffffff}
 
   <footer style="flex:1 0 auto;margin-top:72px;background:#0a211a;padding:44px 16px;display:flex;flex-direction:column;gap:14px">
     <h2 class="h2">Ready?</h2>
-    <a href="#" class="btn" style="background:#e6782a;color:#0e2b22;align-self:flex-start">Book your session</a>
+    <a href="booking.html" class="btn" style="background:#e6782a;color:#0e2b22;align-self:flex-start">Book your session</a>
     <p class="p" style="font-size:16px">Ask me on WhatsApp. I always reply myself, never a bot.</p>
   </footer>
 </div>
 <script>
 
-class DCLogic { constructor(){ this.props = {}; this.state = {}; } setState(){} forceUpdate(){} }
-function vmLookup(scope, path){ return path.split('.').reduce(function(o,k){ return o == null ? undefined : o[k]; }, scope); }
+class DCLogic { constructor(){ this.props = {}; this.state = {}; } setState(o){ Object.assign(this.state, o || {}); vmRender(); } forceUpdate(){ vmRender(); } }
+var vmC, vmRoot, vmTpl, vmHandlers = [];
+function vmLookup(scope, path){ if (path === 'true') return true; if (path === 'false') return false; return path.split('.').reduce(function(o,k){ return o == null ? undefined : o[k]; }, scope); }
+function vmBlock(html, start, tag){
+  var tagEnd = html.indexOf('>', start), depth = 1, j = tagEnd + 1, open = '<' + tag, close = '</' + tag + '>';
+  while (depth > 0) { var no = html.indexOf(open, j), nc = html.indexOf(close, j); if (no >= 0 && no < nc) { depth++; j = no + open.length; } else { depth--; j = nc + close.length; } }
+  return { tag: html.slice(start, tagEnd + 1), inner: html.slice(tagEnd + 1, j - close.length), end: j };
+}
 function vmExpand(html, scope){
   var out = '', i = 0;
   while (true) {
-    var open = html.indexOf('<sc-for', i);
-    if (open < 0) { out += vmHoles(html.slice(i), scope); break; }
-    out += vmHoles(html.slice(i, open), scope);
-    var tagEnd = html.indexOf('>', open);
-    var tag = html.slice(open, tagEnd + 1);
-    var depth = 1, j = tagEnd + 1;
-    while (depth > 0) {
-      var no = html.indexOf('<sc-for', j), nc = html.indexOf('</sc-for>', j);
-      if (no >= 0 && no < nc) { depth++; j = no + 7; } else { depth--; j = nc + 9; }
+    var f = html.indexOf('<sc-for', i), g = html.indexOf('<sc-if', i), s;
+    if (f < 0 && g < 0) { out += vmHoles(html.slice(i), scope); break; }
+    s = (f >= 0 && (g < 0 || f < g)) ? f : g;
+    out += vmHoles(html.slice(i, s), scope);
+    if (s === f) {
+      var b = vmBlock(html, s, 'sc-for');
+      var lp = (b.tag.match(/list="\{\{\s*([^}\s]+)\s*\}\}"/) || [])[1], as = (b.tag.match(/as="([^"]+)"/) || [])[1] || 'item';
+      (vmLookup(scope, lp) || []).forEach(function(item, idx){ var sc = Object.assign({}, scope); sc[as] = item; sc.$index = idx; out += vmExpand(b.inner, sc); });
+      i = b.end;
+    } else {
+      var c = vmBlock(html, s, 'sc-if');
+      var vp = (c.tag.match(/value="\{\{\s*([^}\s]+)\s*\}\}"/) || [])[1];
+      if (vmLookup(scope, vp)) out += vmExpand(c.inner, scope);
+      i = c.end;
     }
-    var inner = html.slice(tagEnd + 1, j - 9);
-    var listPath = (tag.match(/list="\{\{\s*([^}\s]+)\s*\}\}"/) || [])[1];
-    var as = (tag.match(/as="([^"]+)"/) || [])[1] || 'item';
-    var list = vmLookup(scope, listPath) || [];
-    list.forEach(function(item, idx){ var s = Object.assign({}, scope); s[as] = item; s.$index = idx; out += vmExpand(inner, s); });
-    i = j;
   }
   return out;
 }
-function vmHoles(s, scope){ return s.replace(/\{\{\s*([^}\s]+)\s*\}\}/g, function(m, p){ var v = vmLookup(scope, p); return v == null ? '' : String(v); }); }
+function vmHoles(s, scope){
+  s = s.replace(/onClick="\{\{\s*([^}\s]+)\s*\}\}"/g, function(m, p){ var fn = vmLookup(scope, p); if (typeof fn !== 'function') return ''; vmHandlers.push(fn); return 'data-vm-click="' + (vmHandlers.length - 1) + '"'; });
+  return s.replace(/\{\{\s*([^}\s]+)\s*\}\}/g, function(m, p){ var v = vmLookup(scope, p); return v == null ? '' : String(v); });
+}
+function vmRender(){
+  if (!vmRoot || !vmTpl) return;
+  vmHandlers = [];
+  var next = vmRoot.cloneNode(false); next.innerHTML = vmExpand(vmTpl, vmC.renderVals());
+  morphdom(vmRoot, next, { onBeforeElUpdated: function(a, b){ return !(a.tagName === 'CANVAS' || a.tagName === 'VIDEO' || a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT'); } });
+}
+var VM_MENU = [["home.html", "Home"], ["solo.html", "Solo"], ["couple.html", "Couple"], ["friends.html", "Friends"], ["prices.html", "Prices"], ["booking.html", "Book"], ["gift.html", "Gift"], ["reels.html", "Video reels"], ["work.html", "Work"], ["photos.html", "Find your photos"], ["about.html", "About"], ["weddings.html", "Weddings"], ["hotels.html", "Hotels & surf houses"], ["work-with-me.html", "Work with me"], ["desktop.html", "Desktop home"]];
+function vmMenu(){
+  var o = document.createElement('div');
+  o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Site menu');
+  o.style.cssText = 'position:fixed;inset:0;z-index:50;background:#0a211a;color:#eef3ef;overflow:auto;padding:max(16px,env(safe-area-inset-top)) 20px 40px;display:flex;flex-direction:column;gap:4px';
+  var head = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#eef3ef"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="" style="width:48px;height:48px"><span style="font:800 15px/1 Unbounded,sans-serif">VERDEMARE</span></a><button type="button" aria-label="Close menu" data-close style="width:48px;height:48px;border:0;border-radius:50%;background:#123629;color:#eef3ef;font:800 20px/1 Unbounded,sans-serif">×</button></div>';
+  o.innerHTML = head + VM_MENU.map(function(p){ var here = location.pathname.split('/').pop() === p[0]; return '<a href="' + p[0] + '" style="display:block;padding:12px 0;border-bottom:1px solid rgba(133,179,168,.25);font:800 24px/1.1 Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.02em;text-decoration:none;color:' + (here ? '#e6782a' : '#eef3ef') + '">' + p[1] + '</a>'; }).join('');
+  o.addEventListener('click', function(e){ if (e.target.closest('[data-close]')) o.remove(); });
+  document.addEventListener('keydown', function esc(e){ if (e.key === 'Escape') { o.remove(); document.removeEventListener('keydown', esc); } });
+  document.body.appendChild(o); o.querySelector('[data-close]').focus();
+}
 document.addEventListener('DOMContentLoaded', function(){
-  var c = new Component();
-  var root = document.getElementById('vm-root');
-  if (root.innerHTML.indexOf('<sc-for') >= 0 || root.innerHTML.indexOf('{{') >= 0) root.innerHTML = vmExpand(root.innerHTML, c.renderVals());
+  vmC = new Component();
+  vmRoot = document.getElementById('vm-root');
+  vmTpl = vmRoot.innerHTML;
+  if (vmTpl.indexOf('<sc-') >= 0 || vmTpl.indexOf('{{') >= 0) { vmHandlers = []; vmRoot.innerHTML = vmExpand(vmTpl, vmC.renderVals()); } else { vmTpl = null; }
+  vmRoot.addEventListener('click', function(e){
+    var t = e.target.closest('[data-vm-click]'); if (t) { e.preventDefault(); var fn = vmHandlers[+t.getAttribute('data-vm-click')]; if (fn) fn(e); return; }
+    if (e.target.closest('button[aria-label="Open menu"]')) { e.preventDefault(); vmMenu(); return; }
+    var pb = e.target.closest('button[aria-label^="Pause"]');
+    if (pb) { var v = pb.parentNode.querySelector('video'); if (v) { if (v.paused) { v.play(); pb.style.opacity = '1'; } else { v.pause(); pb.style.opacity = '.6'; } } }
+  });
+  vmRoot.addEventListener('submit', function(e){ e.preventDefault(); });
   document.querySelectorAll('video[data-autoplay]').forEach(function(v){ v.muted = true; });
-  c.componentDidMount();
+  vmC.componentDidMount();
 });
 
 
@@ -167,7 +215,21 @@ var VM_CAUSTIC = 'precision mediump float;varying vec2 v;uniform float t;uniform
 
 class Component extends DCLogic {
   renderVals() {
-    return { orange: this.props.orange ?? '#e6782a' };
+    var self = this, orange = this.props.orange ?? '#e6782a';
+    var open = (this.state && this.state.open) || '';
+    var tog = function (k) { return function () { self.setState({ open: open === k ? '' : k }); }; };
+    var on = 'display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:150px;padding:18px;border:0;border-radius:22px;text-align:left;background:#eef3ef;color:#0e2b22;box-shadow:inset 0 0 0 3px #0e2b22';
+    var off = 'display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:150px;padding:18px;border:0;border-radius:22px;text-align:left;background:#0e2b22;color:#eef3ef';
+    var photo = open === 'photo', video = open === 'video';
+    return {
+      orange: orange,
+      pickPhoto: tog('photo'), pickVideo: tog('video'),
+      photoOpen: String(photo), videoOpen: String(video),
+      photoStyle: photo ? on : off, videoStyle: video ? on : off,
+      photoChev: photo ? '−' : '+', videoChev: video ? '−' : '+',
+      showPhoto: photo, showVideo: video, expanded: photo || video, closed: !(photo || video),
+      total: video ? 100 : 60, totalEach: video ? '' : ''
+    };
   }
   componentDidMount() { this._tries = 0; this._stops = []; this._boot(); }
   componentWillUnmount() { this._dead = true; this._stops.forEach(function (f) { f(); }); }

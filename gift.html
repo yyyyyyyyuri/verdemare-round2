@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Verdemare · Gift a session</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&amp;family=Barlow:wght@400;500;600;700&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#eef3ef}a:hover{color:#ffffff}
+.h2{margin:0;font:800 28px/.98 "Unbounded",sans-serif;text-transform:uppercase;letter-spacing:-.025em;color:#eef3ef;text-wrap:balance}
+.p{margin:0;font:400 17px/1.55 "Barlow",sans-serif;color:#d6e2da;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;font:700 13px/1 "Unbounded",sans-serif;text-transform:uppercase;text-decoration:none;border-radius:14px}
+.wtr{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld label{font:600 15px/1.25 Barlow,sans-serif;color:#0e2b22}
+.fld label span{font-weight:500}
+.fld select,.fld input{box-sizing:border-box;width:100%;min-height:52px;border-radius:14px;border:2px solid #0e2b22;background:transparent;color:#0e2b22;font:500 16px/1 Barlow,sans-serif;padding:0 14px}
+.fld textarea{box-sizing:border-box;width:100%;min-height:110px;border-radius:14px;border:2px solid #0e2b22;background:transparent;color:#0e2b22;font:500 16px/1.4 Barlow,sans-serif;padding:12px 14px;resize:vertical}
+.fld input::placeholder,.fld textarea::placeholder{color:rgba(14,43,34,.6)}
+.card{background:#123629;border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card img{width:100%;height:400px;object-fit:cover;display:block}
+.pz{font:800 14px/1 "Unbounded",sans-serif;letter-spacing:-.01em}
+.pay{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(133,179,168,.55);font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#eef3ef}
+</style>
+<style>html,body{background:#0a211a}</style>
+<script src="assets/morphdom-umd.min.js"></script>
+</head>
+<body>
+<div id="vm-root" style="width:100%;max-width:440px;margin:0 auto;min-height:100vh;background:#0e2b22;color:#eef3ef;font-family:Barlow,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+
+  <header style="position:relative;height:680px;flex:none">
+    <img data-slide="" src="assets/ed54767e9c3e3508103a09d560280acc.jpg" alt="Surfer making a peace sign on her board" class="slide">
+    <img data-slide="" src="assets/c2e8daf4b394d3c3bb9eca7f8ed8e15a.jpg" alt="Surfer laughing mid-ride on his longboard" class="slide" style="opacity:0">
+    <img data-slide="" src="assets/ab5e64fd9eed8354616950f5a75f40fb.jpg" alt="Surfer laughing as she rides a wave" class="slide" style="opacity:0">
+    <canvas data-reveal="" data-every="4000" class="wtr" aria-hidden="true"></canvas>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,43,34,.55) 0%,rgba(14,43,34,0) 18%,rgba(14,43,34,0) 42%,rgba(14,43,34,.94) 100%)"></div>
+    <nav style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px 16px">
+      <a href="home.html" style="display:flex;align-items:center;gap:10px;text-decoration:none"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="Verdemare home" style="width:50px;height:50px"><span style="font:800 15px/1 'Unbounded',sans-serif">VERDEMARE</span></a>
+      <button aria-label="Open menu" style="width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;padding:0"><svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 2h22M1 14h22" stroke="#eef3ef" stroke-width="2.6" stroke-linecap="round" fill="none"></path></svg></button>
+    </nav>
+    <div style="position:absolute;left:16px;right:16px;bottom:28px;display:flex;flex-direction:column;gap:14px">
+      <h1 style="margin:0;font:900 54px/.86 'Unbounded',sans-serif;text-transform:uppercase;letter-spacing:-.045em">Gift a session</h1>
+      <p class="p" style="color:#eef3ef">A surf session, photographed from the water. The kind of gift people actually remember.</p>
+      <p style="margin:0;font:500 16px/1 Barlow,sans-serif;color:#eef3ef">Photo from <span style="font:800 17px/1 'Unbounded',sans-serif;color:#e6782a">60€</span> · Video from <span style="font:800 17px/1 'Unbounded',sans-serif;color:#e6782a">100€</span></p>
+      <a href="#voucher" class="btn" style="background:#e6782a;color:#0e2b22;align-self:flex-start">Buy a gift voucher</a>
+    </div>
+  </header>
+
+  <section style="flex:none;padding:64px 16px 0">
+    <figure style="margin:0;display:flex;flex-direction:column;gap:22px">
+      <div style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 84px;border-radius:22px;overflow:hidden;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.35)">
+        <div style="background:#1b5a37;padding:20px 18px 22px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <span style="display:flex;align-items:center;gap:8px"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="" aria-hidden="true" style="width:40px;height:40px"><span style="font:800 12px/1 'Unbounded',sans-serif">VERDEMARE</span></span>
+            <span style="display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;border:1.5px solid #eef3ef;font:700 12px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase">Example</span>
+          </div>
+          <span style="font:900 32px/.92 'Unbounded',sans-serif;text-transform:uppercase;letter-spacing:-.04em">Gift voucher</span>
+          <span style="font:600 16px/1.2 Barlow,sans-serif;color:#e3eee7">Private surf session</span>
+          <span style="display:block;border-top:2px dashed rgba(238,243,239,.35)"></span>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font:500 15px/1.2 Barlow,sans-serif;color:#e3eee7">For: <span style="font:800 20px/1 'Unbounded',sans-serif;color:#eef3ef">Ana</span></span>
+            <span style="font:600 16px/1.3 Barlow,sans-serif">Couple · Video · 1 hour</span>
+          </div>
+        </div>
+        <div style="background:#e6782a;color:#0e2b22;border-left:2px dashed #0e2b22;display:flex;align-items:center;justify-content:center;gap:8px;padding:18px 0">
+          <span style="writing-mode:vertical-rl;transform:rotate(180deg);font:800 20px/1 'Unbounded',sans-serif;letter-spacing:.04em">VM-7K2Q</span>
+          <span style="writing-mode:vertical-rl;transform:rotate(180deg);font:600 13px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase">valid 12 months</span>
+        </div>
+        <span aria-hidden="true" style="position:absolute;top:-13px;right:72px;width:24px;height:24px;border-radius:50%;background:#0e2b22"></span>
+        <span aria-hidden="true" style="position:absolute;bottom:-13px;right:72px;width:24px;height:24px;border-radius:50%;background:#0e2b22"></span>
+      </div>
+      <figcaption class="p" style="font-size:15px;color:#85b3a8">This is just an example. Yours comes as a PDF with their name, the session you choose and a personal code.</figcaption>
+    </figure>
+  </section>
+
+  <section style="flex:none;padding:72px 16px 0;display:flex;flex-direction:column;gap:20px">
+    <h2 class="h2">How it works</h2>
+    <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+      <li style="display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center"><span style="width:42px;height:42px;border-radius:50%;background:#1b5a37;color:#e6782a;display:grid;place-items:center;font:800 15px/1 'Unbounded',sans-serif">1</span><span style="font:500 17px/1.35 Barlow,sans-serif">Choose the session and who it's for</span></li>
+      <li style="display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center"><span style="width:42px;height:42px;border-radius:50%;background:#1b5a37;color:#e6782a;display:grid;place-items:center;font:800 15px/1 'Unbounded',sans-serif">2</span><span style="font:500 17px/1.35 Barlow,sans-serif">Pay right here (PayPal, Revolut or Wise)</span></li>
+      <li style="display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center"><span style="width:42px;height:42px;border-radius:50%;background:#1b5a37;color:#e6782a;display:grid;place-items:center;font:800 15px/1 'Unbounded',sans-serif">3</span><span style="font:500 17px/1.35 Barlow,sans-serif">Get a personal PDF voucher to print or send, the same day</span></li>
+      <li style="display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center"><span style="width:42px;height:42px;border-radius:50%;background:#1b5a37;color:#e6782a;display:grid;place-items:center;font:800 15px/1 'Unbounded',sans-serif">4</span><span style="font:500 17px/1.35 Barlow,sans-serif">They book whenever they want, depending on the waves</span></li>
+    </ol>
+  </section>
+
+  <section style="flex:none;padding:80px 16px 0;display:flex;flex-direction:column;gap:18px">
+    <h2 class="h2">Choose the session</h2>
+    <a href="#voucher" class="card">
+      <img src="assets/23174d0b694ba97830fff5faa1511364.jpg" alt="Solo surfer riding toward the camera">
+      <div style="padding:18px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 26px/1 'Unbounded',sans-serif;text-transform:uppercase">Solo</span><span style="font:800 15px/1 'Unbounded',sans-serif;color:#e6782a">from 60€</span></div><p class="p" style="font-size:16px">One surfer, every wave. The camera follows only you.</p><span style="font:500 15px/1.4 Barlow,sans-serif;color:#85b3a8">Photo <span class="pz" style="color:#e6782a">60€</span> · Video <span class="pz" style="color:#e6782a">100€</span></span></div>
+    </a>
+    <a href="#voucher" class="card">
+      <img src="assets/ce6a925d10b92ee9437b9d80bc1f7baa.jpg" alt="Two surfers laughing together in the water" style="object-position:55% 50%">
+      <div style="padding:18px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 26px/1 'Unbounded',sans-serif;text-transform:uppercase">Couple</span><span style="font:800 15px/1 'Unbounded',sans-serif;color:#e6782a">from 90€</span></div><p class="p" style="font-size:16px">Two surfers, one session. Shots of each of you, and of you together.</p><span style="font:500 15px/1.4 Barlow,sans-serif;color:#85b3a8">Photo <span class="pz" style="color:#e6782a">90€</span> (45€ each) · Video <span class="pz" style="color:#e6782a">140€</span> (70€ each)</span></div>
+    </a>
+    <a href="#voucher" class="card">
+      <img src="assets/2b94186b5746ec3104fca005476e89ac.jpg" alt="Four friends sitting on their boards in the lineup" style="object-position:40% 50%">
+      <div style="padding:18px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 26px/1 'Unbounded',sans-serif;text-transform:uppercase">Friends</span><span style="font:800 15px/1 'Unbounded',sans-serif;color:#e6782a">from 120€</span></div><p class="p" style="font-size:16px">Three or four surfers sharing the session.</p><span style="font:500 15px/1.4 Barlow,sans-serif;color:#85b3a8">Photo <span class="pz" style="color:#e6782a">120–150€</span> (from 37.50€ each) · Video <span class="pz" style="color:#e6782a">180–220€</span> (from 55€ each)</span></div>
+    </a>
+  </section>
+
+  <section id="voucher" style="flex:none;position:relative;margin-top:80px;background:#e6782a;color:#0e2b22;border-radius:30px 30px 0 0;overflow:hidden">
+    <canvas data-caustic="" class="wtr" aria-hidden="true"></canvas>
+    <form style="position:relative;padding:44px 16px 44px;display:flex;flex-direction:column;gap:16px">
+      <h2 class="h2" style="color:#0e2b22">Buy a gift voucher</h2>
+      <div class="fld"><label for="gf-who">Who surfs</label><select id="gf-who"><option>1 person (Solo)</option><option>2 people (Couple)</option><option>3 people (Friends)</option><option>4 people (Friends)</option></select></div>
+      <div class="fld"><label for="gf-session">Session</label><select id="gf-session"><option>Surf photos · 1 hour</option><option>Surf + lifestyle shoot · 1h30</option><option>Video: edited reel + all clips · 1 hour</option><option>Video: clips only · 1 hour</option></select></div>
+      <div class="fld"><label for="gf-their">Their name</label><input id="gf-their" type="text" autocomplete="off"></div>
+      <div class="fld"><label for="gf-yours">Your name</label><input id="gf-yours" type="text" autocomplete="name"></div>
+      <div class="fld"><label for="gf-contact">Your email or WhatsApp <span>(I send you the voucher here)</span></label><input id="gf-contact" type="text" autocomplete="email"></div>
+      <div class="fld"><label for="gf-msg">Message on the voucher <span>(optional)</span></label><textarea id="gf-msg" rows="4"></textarea></div>
+      <div style="margin-top:6px;padding:20px 18px;border-radius:22px;background:#0e2b22;color:#eef3ef;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font:600 17px/1.2 Barlow,sans-serif">Voucher<br><span style="font:600 14px/1.3 'Barlow Semi Condensed',sans-serif;letter-spacing:.04em;color:#85b3a8">Solo · surf photos · 1 hour</span></span><span style="font:900 52px/1 'Unbounded',sans-serif;letter-spacing:-.05em;color:#e6782a">60€</span></div>
+        <button type="button" class="btn" style="border:0;background:#e6782a;color:#0e2b22;cursor:pointer">Buy the voucher</button>
+        <p style="margin:0;font:400 14px/1.45 Barlow,sans-serif;color:#d6e2da">Pay right here with PayPal, Revolut or Wise. Your PDF voucher arrives the same day.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pay">PayPal</span><span class="pay">Revolut</span><span class="pay">Wise</span></div>
+      </div>
+    </form>
+  </section>
+
+  <section style="flex:none;padding:72px 16px 0;display:flex;flex-direction:column;gap:20px">
+    <h2 class="h2">Good to know</h2>
+    <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px">
+      <li style="display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="margin-top:3px"><path d="M4 11.5l4.5 4.5L18 6" stroke="#e6782a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg><span class="p" style="font-size:16px">Valid for 12 months. If I'm away when they can come, the voucher is extended.</span></li>
+      <li style="display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="margin-top:3px"><path d="M4 11.5l4.5 4.5L18 6" stroke="#e6782a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg><span class="p" style="font-size:16px">Transferable to someone else.</span></li>
+      <li style="display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="margin-top:3px"><path d="M4 11.5l4.5 4.5L18 6" stroke="#e6782a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg><span class="p" style="font-size:16px">Want a bigger session? Upgrade it by paying the difference.</span></li>
+      <li style="display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="margin-top:3px"><path d="M4 11.5l4.5 4.5L18 6" stroke="#e6782a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg><span class="p" style="font-size:16px">Not refundable, but the date is always flexible.</span></li>
+    </ul>
+  </section>
+
+  <footer style="flex:1 0 auto;margin-top:80px;background:#0a211a;padding:48px 16px;display:flex;flex-direction:column;gap:16px">
+    <h2 class="h2">Still unsure?</h2>
+    <p class="p" style="font-size:16px">Something specific on your mind? Message me: I always reply myself, never a bot.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#" class="btn" style="background:#e6782a;color:#0e2b22">Ask me on WhatsApp</a><a href="prices.html" class="btn" style="border:1.5px solid #85b3a8;color:#eef3ef">Read the FAQ</a></div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:24px;border-top:1px solid rgba(133,179,168,.2)"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="Verdemare logo" style="width:56px;height:56px"><span style="font:500 14px/1.4 Barlow,sans-serif;color:#d6e2da">In-water surf photo &amp; video · Peniche, Portugal<br><a href="#" style="color:#eef3ef">@verdemare.photo</a></span></div>
+  </footer>
+</div>
+<script>
+
+class DCLogic { constructor(){ this.props = {}; this.state = {}; } setState(o){ Object.assign(this.state, o || {}); vmRender(); } forceUpdate(){ vmRender(); } }
+var vmC, vmRoot, vmTpl, vmHandlers = [];
+function vmLookup(scope, path){ if (path === 'true') return true; if (path === 'false') return false; return path.split('.').reduce(function(o,k){ return o == null ? undefined : o[k]; }, scope); }
+function vmBlock(html, start, tag){
+  var tagEnd = html.indexOf('>', start), depth = 1, j = tagEnd + 1, open = '<' + tag, close = '</' + tag + '>';
+  while (depth > 0) { var no = html.indexOf(open, j), nc = html.indexOf(close, j); if (no >= 0 && no < nc) { depth++; j = no + open.length; } else { depth--; j = nc + close.length; } }
+  return { tag: html.slice(start, tagEnd + 1), inner: html.slice(tagEnd + 1, j - close.length), end: j };
+}
+function vmExpand(html, scope){
+  var out = '', i = 0;
+  while (true) {
+    var f = html.indexOf('<sc-for', i), g = html.indexOf('<sc-if', i), s;
+    if (f < 0 && g < 0) { out += vmHoles(html.slice(i), scope); break; }
+    s = (f >= 0 && (g < 0 || f < g)) ? f : g;
+    out += vmHoles(html.slice(i, s), scope);
+    if (s === f) {
+      var b = vmBlock(html, s, 'sc-for');
+      var lp = (b.tag.match(/list="\{\{\s*([^}\s]+)\s*\}\}"/) || [])[1], as = (b.tag.match(/as="([^"]+)"/) || [])[1] || 'item';
+      (vmLookup(scope, lp) || []).forEach(function(item, idx){ var sc = Object.assign({}, scope); sc[as] = item; sc.$index = idx; out += vmExpand(b.inner, sc); });
+      i = b.end;
+    } else {
+      var c = vmBlock(html, s, 'sc-if');
+      var vp = (c.tag.match(/value="\{\{\s*([^}\s]+)\s*\}\}"/) || [])[1];
+      if (vmLookup(scope, vp)) out += vmExpand(c.inner, scope);
+      i = c.end;
+    }
+  }
+  return out;
+}
+function vmHoles(s, scope){
+  s = s.replace(/onClick="\{\{\s*([^}\s]+)\s*\}\}"/g, function(m, p){ var fn = vmLookup(scope, p); if (typeof fn !== 'function') return ''; vmHandlers.push(fn); return 'data-vm-click="' + (vmHandlers.length - 1) + '"'; });
+  return s.replace(/\{\{\s*([^}\s]+)\s*\}\}/g, function(m, p){ var v = vmLookup(scope, p); return v == null ? '' : String(v); });
+}
+function vmRender(){
+  if (!vmRoot || !vmTpl) return;
+  vmHandlers = [];
+  var next = vmRoot.cloneNode(false); next.innerHTML = vmExpand(vmTpl, vmC.renderVals());
+  morphdom(vmRoot, next, { onBeforeElUpdated: function(a, b){ return !(a.tagName === 'CANVAS' || a.tagName === 'VIDEO' || a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT'); } });
+}
+var VM_MENU = [["home.html", "Home"], ["solo.html", "Solo"], ["couple.html", "Couple"], ["friends.html", "Friends"], ["prices.html", "Prices"], ["booking.html", "Book"], ["gift.html", "Gift"], ["reels.html", "Video reels"], ["work.html", "Work"], ["photos.html", "Find your photos"], ["about.html", "About"], ["weddings.html", "Weddings"], ["hotels.html", "Hotels & surf houses"], ["work-with-me.html", "Work with me"], ["desktop.html", "Desktop home"]];
+function vmMenu(){
+  var o = document.createElement('div');
+  o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Site menu');
+  o.style.cssText = 'position:fixed;inset:0;z-index:50;background:#0a211a;color:#eef3ef;overflow:auto;padding:max(16px,env(safe-area-inset-top)) 20px 40px;display:flex;flex-direction:column;gap:4px';
+  var head = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#eef3ef"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="" style="width:48px;height:48px"><span style="font:800 15px/1 Unbounded,sans-serif">VERDEMARE</span></a><button type="button" aria-label="Close menu" data-close style="width:48px;height:48px;border:0;border-radius:50%;background:#123629;color:#eef3ef;font:800 20px/1 Unbounded,sans-serif">×</button></div>';
+  o.innerHTML = head + VM_MENU.map(function(p){ var here = location.pathname.split('/').pop() === p[0]; return '<a href="' + p[0] + '" style="display:block;padding:12px 0;border-bottom:1px solid rgba(133,179,168,.25);font:800 24px/1.1 Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.02em;text-decoration:none;color:' + (here ? '#e6782a' : '#eef3ef') + '">' + p[1] + '</a>'; }).join('');
+  o.addEventListener('click', function(e){ if (e.target.closest('[data-close]')) o.remove(); });
+  document.addEventListener('keydown', function esc(e){ if (e.key === 'Escape') { o.remove(); document.removeEventListener('keydown', esc); } });
+  document.body.appendChild(o); o.querySelector('[data-close]').focus();
+}
+document.addEventListener('DOMContentLoaded', function(){
+  vmC = new Component();
+  vmRoot = document.getElementById('vm-root');
+  vmTpl = vmRoot.innerHTML;
+  if (vmTpl.indexOf('<sc-') >= 0 || vmTpl.indexOf('{{') >= 0) { vmHandlers = []; vmRoot.innerHTML = vmExpand(vmTpl, vmC.renderVals()); } else { vmTpl = null; }
+  vmRoot.addEventListener('click', function(e){
+    var t = e.target.closest('[data-vm-click]'); if (t) { e.preventDefault(); var fn = vmHandlers[+t.getAttribute('data-vm-click')]; if (fn) fn(e); return; }
+    if (e.target.closest('button[aria-label="Open menu"]')) { e.preventDefault(); vmMenu(); return; }
+    var pb = e.target.closest('button[aria-label^="Pause"]');
+    if (pb) { var v = pb.parentNode.querySelector('video'); if (v) { if (v.paused) { v.play(); pb.style.opacity = '1'; } else { v.pause(); pb.style.opacity = '.6'; } } }
+  });
+  vmRoot.addEventListener('submit', function(e){ e.preventDefault(); });
+  document.querySelectorAll('video[data-autoplay]').forEach(function(v){ v.muted = true; });
+  vmC.componentDidMount();
+});
+
+
+var VM_VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+var VM_REVEAL = 'precision mediump float;varying vec2 v;uniform sampler2D a,b;uniform vec2 ra,rb;uniform float t,k;'
+ + 'vec2 cv(vec2 u,vec2 s){return (u-.5)*s+.5;}'
+ + 'void main(){float f=mix(1.2,-.2,k);float d=v.y-f;float band=exp(-d*d*70.);float s=sin(k*3.14159);'
+ + 'vec2 o=vec2(sin(v.y*36.-t*5.)+.5*sin(v.x*21.+t*3.),cos(v.x*17.+t*4.))*.03*s*band;'
+ + 'float m=smoothstep(-.025,.025,d+.012*sin(v.x*18.+t*3.));'
+ + 'vec3 c=mix(texture2D(a,cv(v+o,ra)).rgb,texture2D(b,cv(v-o,rb)).rgb,m);'
+ + 'c+=vec3(.95,1.,.97)*band*s*.16;gl_FragColor=vec4(c,1.);}';
+var VM_CAUSTIC = 'precision mediump float;varying vec2 v;uniform float t;uniform vec2 res;'
+ + 'void main(){vec2 uv=v*vec2(res.x/res.y,1.)*.75;float tm=t*.18+23.;vec2 p=mod(uv*6.28318,6.28318)-250.;vec2 i=p;float c=1.;'
+ + 'for(int n=0;n<4;n++){float tt=tm*(1.-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));'
+ + 'c+=1./length(vec2(p.x/(sin(i.x+tt)/.005),p.y/(cos(i.y+tt)/.005)));}'
+ + 'c/=4.;c=1.17-pow(c,1.4);float l=clamp(pow(abs(c),8.),0.,1.);gl_FragColor=vec4(1.,.96,.86,l*.38);}';
+
+class Component extends DCLogic {
+  renderVals() {
+    return { orange: this.props.orange ?? '#e6782a' };
+  }
+  componentDidMount() { this._tries = 0; this._stops = []; this._boot(); }
+  componentWillUnmount() { this._dead = true; this._stops.forEach(function (f) { f(); }); }
+  _boot() {
+    var self = this;
+    if (this._dead || this._booted) return;
+    var r = document.querySelectorAll('canvas[data-reveal]'), c = document.querySelectorAll('canvas[data-caustic]');
+    if (!r.length && !c.length) { if (this._tries++ < 40) setTimeout(function () { self._boot(); }, 250); return; }
+    this._booted = true;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('video[data-autoplay]').forEach(function (v) { v.muted = true; v.loop = true; v.playsInline = true; if (still) { v.pause(); return; } var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    r.forEach(function (el) { self._stops.push(self._reveal(el, still)); });
+    c.forEach(function (el) { self._stops.push(self._caustic(el, still)); });
+  }
+  _prog(gl, fs) {
+    function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VM_VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+    return pr;
+  }
+  _fit(c) { var d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } }
+  _reveal(c, still) {
+    var self = this, dead = false, raf = 0, timer = 0;
+    var imgs = Array.prototype.slice.call(c.parentNode.querySelectorAll('img[data-slide]'));
+    var gl = imgs.length > 1 && c.getContext('webgl', { antialias: false });
+    if (!gl) return function () {};
+    var pr = this._prog(gl, VM_REVEAL); if (!pr) return function () {};
+    var U = function (n) { return gl.getUniformLocation(pr, n); };
+    var u = { a: U('a'), b: U('b'), ra: U('ra'), rb: U('rb'), t: U('t'), k: U('k') };
+    gl.uniform1i(u.a, 0); gl.uniform1i(u.b, 1);
+    Promise.all(imgs.map(function (im) {
+      return new Promise(function (res) { var x = new Image(); x.crossOrigin = 'anonymous'; x.onload = function () { res(x); }; x.onerror = function () { res(null); }; x.src = im.currentSrc || im.src; });
+    })).then(function (list) {
+      if (dead) return;
+      var tex = [];
+      try {
+        list.forEach(function (x) {
+          if (!x) throw new Error('img');
+          var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, x);
+          tex.push({ t: t, r: x.naturalWidth / x.naturalHeight });
+        });
+      } catch (e) { return; }
+      var i = 0;
+      function draw(k, tm) {
+        self._fit(c); gl.viewport(0, 0, c.width, c.height);
+        var R = c.width / c.height, A = tex[i], B = tex[(i + 1) % tex.length];
+        var cov = function (r) { return R > r ? [1, r / R] : [R / r, 1]; };
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.t);
+        gl.uniform2fv(u.ra, cov(A.r)); gl.uniform2fv(u.rb, cov(B.r)); gl.uniform1f(u.k, k); gl.uniform1f(u.t, tm);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      draw(0, 0); c.style.opacity = '1';
+      if (still) return;
+      var every = +(c.getAttribute('data-every') || 4200);
+      function go() {
+        var t0 = performance.now();
+        function step(now) {
+          if (dead) return;
+          var k = Math.min(1, (now - t0) / 1700), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          draw(e, now / 1000);
+          if (k < 1) raf = requestAnimationFrame(step); else { i = (i + 1) % tex.length; draw(0, 0); timer = setTimeout(go, every); }
+        }
+        raf = requestAnimationFrame(step);
+      }
+      timer = setTimeout(go, every);
+    });
+    return function () { dead = true; cancelAnimationFrame(raf); clearTimeout(timer); };
+  }
+  _caustic(c, still) {
+    var self = this, dead = false, raf = 0, vis = true;
+    var gl = c.getContext('webgl', { premultipliedAlpha: false, alpha: true });
+    if (!gl) return function () {};
+    var pr = this._prog(gl, VM_CAUSTIC); if (!pr) return function () {};
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    var ut = gl.getUniformLocation(pr, 't'), ur = gl.getUniformLocation(pr, 'res');
+    function frame(now) { self._fit(c); gl.viewport(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(ut, now / 1000); gl.uniform2f(ur, c.width, c.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    function loop() { cancelAnimationFrame(raf); raf = requestAnimationFrame(function f(now) { if (dead || !vis) return; frame(now); raf = requestAnimationFrame(f); }); }
+    frame(9000); c.style.opacity = '1';
+    var io = window.IntersectionObserver ? new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis && !still) loop(); }) : null;
+    if (io) io.observe(c); else if (!still) loop();
+    return function () { dead = true; cancelAnimationFrame(raf); if (io) io.disconnect(); };
+  }
+}
+
+</script>
+</body>
+</html>

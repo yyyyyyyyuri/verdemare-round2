@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Verdemare · Hotels & surf houses · mobile</title>
+<title>Verdemare · For hotels & surf houses</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
 <style>
 body{margin:0}
@@ -26,6 +26,7 @@ table.pr td i{display:block;font:500 11.5px/1.2 Barlow,sans-serif;font-style:nor
 .ben b{display:block;font:700 18px/1.25 Barlow,sans-serif;margin-bottom:4px}
 </style>
 <style>html,body{background:#0a211a}</style>
+<script src="assets/morphdom-umd.min.js"></script>
 </head>
 <body>
 <div id="vm-root" style="width:100%;max-width:440px;margin:0 auto;min-height:100vh;background:#0e2b22;color:#eef3ef;font-family:Barlow,sans-serif;display:flex;flex-direction:column;overflow:hidden">
@@ -100,37 +101,70 @@ table.pr td i{display:block;font:500 11.5px/1.2 Barlow,sans-serif;font-style:nor
 </div>
 <script>
 
-class DCLogic { constructor(){ this.props = {}; this.state = {}; } setState(){} forceUpdate(){} }
-function vmLookup(scope, path){ return path.split('.').reduce(function(o,k){ return o == null ? undefined : o[k]; }, scope); }
+class DCLogic { constructor(){ this.props = {}; this.state = {}; } setState(o){ Object.assign(this.state, o || {}); vmRender(); } forceUpdate(){ vmRender(); } }
+var vmC, vmRoot, vmTpl, vmHandlers = [];
+function vmLookup(scope, path){ if (path === 'true') return true; if (path === 'false') return false; return path.split('.').reduce(function(o,k){ return o == null ? undefined : o[k]; }, scope); }
+function vmBlock(html, start, tag){
+  var tagEnd = html.indexOf('>', start), depth = 1, j = tagEnd + 1, open = '<' + tag, close = '</' + tag + '>';
+  while (depth > 0) { var no = html.indexOf(open, j), nc = html.indexOf(close, j); if (no >= 0 && no < nc) { depth++; j = no + open.length; } else { depth--; j = nc + close.length; } }
+  return { tag: html.slice(start, tagEnd + 1), inner: html.slice(tagEnd + 1, j - close.length), end: j };
+}
 function vmExpand(html, scope){
   var out = '', i = 0;
   while (true) {
-    var open = html.indexOf('<sc-for', i);
-    if (open < 0) { out += vmHoles(html.slice(i), scope); break; }
-    out += vmHoles(html.slice(i, open), scope);
-    var tagEnd = html.indexOf('>', open);
-    var tag = html.slice(open, tagEnd + 1);
-    var depth = 1, j = tagEnd + 1;
-    while (depth > 0) {
-      var no = html.indexOf('<sc-for', j), nc = html.indexOf('</sc-for>', j);
-      if (no >= 0 && no < nc) { depth++; j = no + 7; } else { depth--; j = nc + 9; }
+    var f = html.indexOf('<sc-for', i), g = html.indexOf('<sc-if', i), s;
+    if (f < 0 && g < 0) { out += vmHoles(html.slice(i), scope); break; }
+    s = (f >= 0 && (g < 0 || f < g)) ? f : g;
+    out += vmHoles(html.slice(i, s), scope);
+    if (s === f) {
+      var b = vmBlock(html, s, 'sc-for');
+      var lp = (b.tag.match(/list="\{\{\s*([^}\s]+)\s*\}\}"/) || [])[1], as = (b.tag.match(/as="([^"]+)"/) || [])[1] || 'item';
+      (vmLookup(scope, lp) || []).forEach(function(item, idx){ var sc = Object.assign({}, scope); sc[as] = item; sc.$index = idx; out += vmExpand(b.inner, sc); });
+      i = b.end;
+    } else {
+      var c = vmBlock(html, s, 'sc-if');
+      var vp = (c.tag.match(/value="\{\{\s*([^}\s]+)\s*\}\}"/) || [])[1];
+      if (vmLookup(scope, vp)) out += vmExpand(c.inner, scope);
+      i = c.end;
     }
-    var inner = html.slice(tagEnd + 1, j - 9);
-    var listPath = (tag.match(/list="\{\{\s*([^}\s]+)\s*\}\}"/) || [])[1];
-    var as = (tag.match(/as="([^"]+)"/) || [])[1] || 'item';
-    var list = vmLookup(scope, listPath) || [];
-    list.forEach(function(item, idx){ var s = Object.assign({}, scope); s[as] = item; s.$index = idx; out += vmExpand(inner, s); });
-    i = j;
   }
   return out;
 }
-function vmHoles(s, scope){ return s.replace(/\{\{\s*([^}\s]+)\s*\}\}/g, function(m, p){ var v = vmLookup(scope, p); return v == null ? '' : String(v); }); }
+function vmHoles(s, scope){
+  s = s.replace(/onClick="\{\{\s*([^}\s]+)\s*\}\}"/g, function(m, p){ var fn = vmLookup(scope, p); if (typeof fn !== 'function') return ''; vmHandlers.push(fn); return 'data-vm-click="' + (vmHandlers.length - 1) + '"'; });
+  return s.replace(/\{\{\s*([^}\s]+)\s*\}\}/g, function(m, p){ var v = vmLookup(scope, p); return v == null ? '' : String(v); });
+}
+function vmRender(){
+  if (!vmRoot || !vmTpl) return;
+  vmHandlers = [];
+  var next = vmRoot.cloneNode(false); next.innerHTML = vmExpand(vmTpl, vmC.renderVals());
+  morphdom(vmRoot, next, { onBeforeElUpdated: function(a, b){ return !(a.tagName === 'CANVAS' || a.tagName === 'VIDEO' || a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT'); } });
+}
+var VM_MENU = [["home.html", "Home"], ["solo.html", "Solo"], ["couple.html", "Couple"], ["friends.html", "Friends"], ["prices.html", "Prices"], ["booking.html", "Book"], ["gift.html", "Gift"], ["reels.html", "Video reels"], ["work.html", "Work"], ["photos.html", "Find your photos"], ["about.html", "About"], ["weddings.html", "Weddings"], ["hotels.html", "Hotels & surf houses"], ["work-with-me.html", "Work with me"], ["desktop.html", "Desktop home"]];
+function vmMenu(){
+  var o = document.createElement('div');
+  o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Site menu');
+  o.style.cssText = 'position:fixed;inset:0;z-index:50;background:#0a211a;color:#eef3ef;overflow:auto;padding:max(16px,env(safe-area-inset-top)) 20px 40px;display:flex;flex-direction:column;gap:4px';
+  var head = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#eef3ef"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="" style="width:48px;height:48px"><span style="font:800 15px/1 Unbounded,sans-serif">VERDEMARE</span></a><button type="button" aria-label="Close menu" data-close style="width:48px;height:48px;border:0;border-radius:50%;background:#123629;color:#eef3ef;font:800 20px/1 Unbounded,sans-serif">×</button></div>';
+  o.innerHTML = head + VM_MENU.map(function(p){ var here = location.pathname.split('/').pop() === p[0]; return '<a href="' + p[0] + '" style="display:block;padding:12px 0;border-bottom:1px solid rgba(133,179,168,.25);font:800 24px/1.1 Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.02em;text-decoration:none;color:' + (here ? '#e6782a' : '#eef3ef') + '">' + p[1] + '</a>'; }).join('');
+  o.addEventListener('click', function(e){ if (e.target.closest('[data-close]')) o.remove(); });
+  document.addEventListener('keydown', function esc(e){ if (e.key === 'Escape') { o.remove(); document.removeEventListener('keydown', esc); } });
+  document.body.appendChild(o); o.querySelector('[data-close]').focus();
+}
 document.addEventListener('DOMContentLoaded', function(){
-  var c = new Component();
-  var root = document.getElementById('vm-root');
-  if (root.innerHTML.indexOf('<sc-for') >= 0 || root.innerHTML.indexOf('{{') >= 0) root.innerHTML = vmExpand(root.innerHTML, c.renderVals());
+  vmC = new Component();
+  vmRoot = document.getElementById('vm-root');
+  vmTpl = vmRoot.innerHTML;
+  if (vmTpl.indexOf('<sc-') >= 0 || vmTpl.indexOf('{{') >= 0) { vmHandlers = []; vmRoot.innerHTML = vmExpand(vmTpl, vmC.renderVals()); } else { vmTpl = null; }
+  vmRoot.addEventListener('click', function(e){
+    var t = e.target.closest('[data-vm-click]'); if (t) { e.preventDefault(); var fn = vmHandlers[+t.getAttribute('data-vm-click')]; if (fn) fn(e); return; }
+    if (e.target.closest('button[aria-label="Open menu"]')) { e.preventDefault(); vmMenu(); return; }
+    var pb = e.target.closest('button[aria-label^="Pause"]');
+    if (pb) { var v = pb.parentNode.querySelector('video'); if (v) { if (v.paused) { v.play(); pb.style.opacity = '1'; } else { v.pause(); pb.style.opacity = '.6'; } } }
+  });
+  vmRoot.addEventListener('submit', function(e){ e.preventDefault(); });
   document.querySelectorAll('video[data-autoplay]').forEach(function(v){ v.muted = true; });
-  c.componentDidMount();
+  vmC.componentDidMount();
 });
 
 

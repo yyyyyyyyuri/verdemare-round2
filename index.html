@@ -10,33 +10,58 @@
 :root{--deep:#0e2b22;--deeper:#0a211a;--panel:#123629;--glass:#85b3a8;--foam:#eef3ef;--orange:#e6782a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--deeper);color:var(--foam);font:400 17px/1.55 Barlow,system-ui,sans-serif}
-.wrap{max-width:1100px;margin:0 auto;padding:56px max(16px,env(safe-area-inset-left,0px)) 72px max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto;padding:56px max(16px,env(safe-area-inset-left,0px)) 72px max(16px,env(safe-area-inset-right,0px))}
 header{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 header img{width:88px;height:88px}
 h1{margin:0;font:900 clamp(34px,6vw,64px)/.92 Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.04em}
-.lede{color:#d6e2da;max-width:60ch;margin:20px 0 40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
-a.card{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--foam);background:var(--panel);border-radius:22px;overflow:hidden;padding-bottom:16px;transition:transform .2s}
+h2{margin:48px 0 16px;font:800 18px/1.1 Unbounded,sans-serif;text-transform:uppercase;color:var(--glass)}
+.lede{color:#d6e2da;max-width:62ch;margin:20px 0 8px}
+.start{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;margin-top:16px;border-radius:14px;background:var(--orange);color:var(--deep);font:800 13px/1 Unbounded,sans-serif;text-transform:uppercase;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
+a.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--foam);background:var(--panel);border-radius:20px;overflow:hidden;padding-bottom:14px;transition:transform .2s}
 a.card:hover{transform:translateY(-3px)}
-a.card:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-a.card img{width:100%;height:300px;object-fit:cover}
-a.card b{font:800 16px/1.1 Unbounded,sans-serif;text-transform:uppercase;padding:0 16px}
-a.card span{font-size:14px;color:var(--glass);padding:0 16px}
-.note{margin-top:40px;font-size:14px;color:var(--glass);max-width:70ch}
+a.card:focus-visible,.start:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+a.card img{width:100%;aspect-ratio:3/4;object-fit:cover}
+a.card b{font:800 14px/1.15 Unbounded,sans-serif;text-transform:uppercase;padding:0 14px}
+a.card span{font-size:14px;color:var(--glass);padding:0 14px;margin-top:-4px}
+.note{margin-top:40px;font-size:14px;color:var(--glass);max-width:72ch}
 @media (prefers-reduced-motion:reduce){a.card{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="Verdemare logo"><h1>Verdemare<br>Round 2</h1></header>
-  <p class="lede">Website refresh, design round 2: images first, a longer story scroll, water shaders and the orange back in the identity. Mobile pages are designed at phone width; open them on a phone or narrow the window.</p>
+  <p class="lede">Website refresh, design round 2: every page, linked together. Images first, a longer story scroll, water shaders, a step-by-step booking and the orange back in the identity. The mobile pages are designed at phone width, so they look best on a phone. Use the menu button on any page to jump around.</p>
+  <a class="start" href="home.html">Start on the homepage</a>
+
+  <h2>Sessions &amp; booking</h2>
   <div class="grid">
     <a class="card" href="home.html"><img src="assets/7426d26484f3534ae13d2cea0e4443e1.jpg" alt=""><b>Home</b><span>Mobile</span></a>
-    <a class="card" href="solo.html"><img src="assets/23174d0b694ba97830fff5faa1511364.jpg" alt=""><b>Solo session</b><span>Mobile</span></a>
-    <a class="card" href="hotels.html"><img src="assets/fafd0f495a5b63379cc7c156fa45292f.jpg" alt=""><b>Hotels &amp; surf houses</b><span>Mobile</span></a>
+    <a class="card" href="solo.html"><img src="assets/23174d0b694ba97830fff5faa1511364.jpg" alt=""><b>Solo</b><span>Session</span></a>
+    <a class="card" href="couple.html"><img src="assets/ce6a925d10b92ee9437b9d80bc1f7baa.jpg" alt=""><b>Couple</b><span>Session</span></a>
+    <a class="card" href="friends.html"><img src="assets/aca1153dad2ff201ad9c66a2dc3e90a3.jpg" alt=""><b>Friends</b><span>Session</span></a>
+    <a class="card" href="prices.html"><img src="assets/1920ee643d30eb22da8b78080e720526.jpg" alt=""><b>Prices</b><span>All sessions</span></a>
+    <a class="card" href="booking.html"><img src="assets/52caf63395fdd1516dd44a99d853c016.jpg" alt=""><b>Book</b><span>Step-by-step form</span></a>
+    <a class="card" href="gift.html"><img src="assets/ed54767e9c3e3508103a09d560280acc.jpg" alt=""><b>Gift</b><span>Voucher</span></a>
+  </div>
+
+  <h2>Work &amp; video</h2>
+  <div class="grid">
+    <a class="card" href="work.html"><img src="assets/9791a844821bcdf1e4cf0674939cc5bf.jpg" alt=""><b>Work</b><span>Portfolio</span></a>
+    <a class="card" href="reels.html"><img src="assets/4dcec78377b3a885b4fdf839008e0af0.jpg" alt=""><b>Video reels</b><span>Autoplay</span></a>
+    <a class="card" href="photos.html"><img src="assets/22884365c7293aa72e9fd50e0fdac3f8.jpg" alt=""><b>Find your photos</b><span>This week</span></a>
+    <a class="card" href="weddings.html"><img src="assets/4564c0545248a2f5a16891da5e67429b.jpg" alt=""><b>Weddings</b><span>Photo &amp; film</span></a>
+  </div>
+
+  <h2>About &amp; partners</h2>
+  <div class="grid">
+    <a class="card" href="about.html"><img src="assets/ccda15955a437b2589b96418a500e27d.jpg" alt=""><b>About Flavio</b><span>Story</span></a>
+    <a class="card" href="hotels.html"><img src="assets/fafd0f495a5b63379cc7c156fa45292f.jpg" alt=""><b>Hotels &amp; surf houses</b><span>Partners</span></a>
+    <a class="card" href="work-with-me.html"><img src="assets/500168095779e8ebd24f75e532b74fd7.jpg" alt=""><b>Work with me</b><span>Brands · events · films</span></a>
     <a class="card" href="desktop.html"><img src="assets/5630f8b5b8346358dccf5bc4b9cc797f.jpg" alt=""><b>Home</b><span>Desktop</span></a>
   </div>
-  <p class="note">Design mockup, not the live site. Surf forecast figures are example data. Photography and film by Flavio Verde.</p>
+
+  <p class="note">Design mockup, not the live site. Surf forecast figures, the sample photo-day card and the voucher are example content; wedding images are placeholders. WhatsApp, Instagram and email links are not wired. Photography and film by Flavio Verde.</p>
 </div>
 </body>
 </html>
