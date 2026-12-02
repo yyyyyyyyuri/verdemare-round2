@@ -162,7 +162,7 @@ function vmExpand(html, scope){
   return out;
 }
 function vmHoles(s, scope){
-  s = s.replace(/onClick="\{\{\s*([^}\s]+)\s*\}\}"/g, function(m, p){ var fn = vmLookup(scope, p); if (typeof fn !== 'function') return ''; vmHandlers.push(fn); return 'data-vm-click="' + (vmHandlers.length - 1) + '"'; });
+  s = s.replace(/onclick="\{\{\s*([^}\s]+)\s*\}\}"/gi, function(m, p){ var fn = vmLookup(scope, p); if (typeof fn !== 'function') return ''; vmHandlers.push(fn); return 'data-vm-click="' + (vmHandlers.length - 1) + '"'; });
   return s.replace(/\{\{\s*([^}\s]+)\s*\}\}/g, function(m, p){ var v = vmLookup(scope, p); return v == null ? '' : String(v); });
 }
 function vmRender(){
