@@ -173,6 +173,40 @@ a{color:#eef3ef}a:hover{color:#ffffff}
 </div>
 <script>
 
+class DCLogic { constructor(){ this.props = {}; this.state = {}; } setState(){} forceUpdate(){} }
+function vmLookup(scope, path){ return path.split('.').reduce(function(o,k){ return o == null ? undefined : o[k]; }, scope); }
+function vmExpand(html, scope){
+  var out = '', i = 0;
+  while (true) {
+    var open = html.indexOf('<sc-for', i);
+    if (open < 0) { out += vmHoles(html.slice(i), scope); break; }
+    out += vmHoles(html.slice(i, open), scope);
+    var tagEnd = html.indexOf('>', open);
+    var tag = html.slice(open, tagEnd + 1);
+    var depth = 1, j = tagEnd + 1;
+    while (depth > 0) {
+      var no = html.indexOf('<sc-for', j), nc = html.indexOf('</sc-for>', j);
+      if (no >= 0 && no < nc) { depth++; j = no + 7; } else { depth--; j = nc + 9; }
+    }
+    var inner = html.slice(tagEnd + 1, j - 9);
+    var listPath = (tag.match(/list="\{\{\s*([^}\s]+)\s*\}\}"/) || [])[1];
+    var as = (tag.match(/as="([^"]+)"/) || [])[1] || 'item';
+    var list = vmLookup(scope, listPath) || [];
+    list.forEach(function(item, idx){ var s = Object.assign({}, scope); s[as] = item; s.$index = idx; out += vmExpand(inner, s); });
+    i = j;
+  }
+  return out;
+}
+function vmHoles(s, scope){ return s.replace(/\{\{\s*([^}\s]+)\s*\}\}/g, function(m, p){ var v = vmLookup(scope, p); return v == null ? '' : String(v); }); }
+document.addEventListener('DOMContentLoaded', function(){
+  var c = new Component();
+  var root = document.getElementById('vm-root');
+  if (root.innerHTML.indexOf('<sc-for') >= 0 || root.innerHTML.indexOf('{{') >= 0) root.innerHTML = vmExpand(root.innerHTML, c.renderVals());
+  document.querySelectorAll('video[data-autoplay]').forEach(function(v){ v.muted = true; });
+  c.componentDidMount();
+});
+
+
 var VM_VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 var VM_REVEAL = 'precision mediump float;varying vec2 v;uniform sampler2D a,b;uniform vec2 ra,rb;uniform float t,k;'
  + 'vec2 cv(vec2 u,vec2 s){return (u-.5)*s+.5;}'
@@ -278,40 +312,6 @@ class Component extends DCLogic {
     return function () { dead = true; cancelAnimationFrame(raf); if (io) io.disconnect(); };
   }
 }
-
-
-class DCLogic { constructor(){ this.props = {}; this.state = {}; } setState(){} forceUpdate(){} }
-function vmLookup(scope, path){ return path.split('.').reduce(function(o,k){ return o == null ? undefined : o[k]; }, scope); }
-function vmExpand(html, scope){
-  var out = '', i = 0;
-  while (true) {
-    var open = html.indexOf('<sc-for', i);
-    if (open < 0) { out += vmHoles(html.slice(i), scope); break; }
-    out += vmHoles(html.slice(i, open), scope);
-    var tagEnd = html.indexOf('>', open);
-    var tag = html.slice(open, tagEnd + 1);
-    var depth = 1, j = tagEnd + 1;
-    while (depth > 0) {
-      var no = html.indexOf('<sc-for', j), nc = html.indexOf('</sc-for>', j);
-      if (no >= 0 && no < nc) { depth++; j = no + 7; } else { depth--; j = nc + 9; }
-    }
-    var inner = html.slice(tagEnd + 1, j - 9);
-    var listPath = (tag.match(/list="\{\{\s*([^}\s]+)\s*\}\}"/) || [])[1];
-    var as = (tag.match(/as="([^"]+)"/) || [])[1] || 'item';
-    var list = vmLookup(scope, listPath) || [];
-    list.forEach(function(item, idx){ var s = Object.assign({}, scope); s[as] = item; s.$index = idx; out += vmExpand(inner, s); });
-    i = j;
-  }
-  return out;
-}
-function vmHoles(s, scope){ return s.replace(/\{\{\s*([^}\s]+)\s*\}\}/g, function(m, p){ var v = vmLookup(scope, p); return v == null ? '' : String(v); }); }
-document.addEventListener('DOMContentLoaded', function(){
-  var c = new Component();
-  var root = document.getElementById('vm-root');
-  if (root.innerHTML.indexOf('<sc-for') >= 0 || root.innerHTML.indexOf('{{') >= 0) root.innerHTML = vmExpand(root.innerHTML, c.renderVals());
-  document.querySelectorAll('video[data-autoplay]').forEach(function(v){ v.muted = true; });
-  c.componentDidMount();
-});
 
 </script>
 </body>
