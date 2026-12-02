@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Verdemare · Home · desktop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&amp;family=Barlow:wght@400;500;600;700&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#eef3ef}a:hover{color:#ffffff}
+@keyframes vmspin{to{transform:rotate(360deg)}}
+.spin{animation:vmspin 24s linear infinite}
+@keyframes vmocto{0%,100%{transform:translateY(66px)}36%,74%{transform:translateY(-4px)}}
+@keyframes vmwl{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.octo{animation:vmocto 6.5s ease-in-out infinite}
+.tl{transform-box:view-box;transform-origin:78px 50px;animation:vmwl 1.9s ease-in-out infinite}
+.tr{transform-box:view-box;transform-origin:122px 50px;animation:vmwl 1.9s ease-in-out infinite reverse}
+@media (prefers-reduced-motion:reduce){.spin,.octo,.tl,.tr{animation:none}}
+.wrap{max-width:1320px;margin:0 auto;padding-left:40px;padding-right:40px;box-sizing:border-box}
+@media (max-width:700px){.wrap{padding-left:16px;padding-right:16px}}
+.h2{margin:0;font:800 clamp(30px,3.8vw,54px)/.95 "Unbounded",sans-serif;text-transform:uppercase;letter-spacing:-.03em;color:#eef3ef;text-wrap:balance}
+.p{margin:0;font:400 19px/1.55 "Barlow",sans-serif;color:#d6e2da;max-width:56ch;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;font:700 14px/1 "Unbounded",sans-serif;text-transform:uppercase;text-decoration:none;border-radius:16px}
+.navl{font:600 15px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#eef3ef}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;border:1.5px solid rgba(238,243,239,.5);font:600 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#eef3ef;background:rgba(14,43,34,.35)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 40px 8px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail img{flex:none;width:clamp(280px,30vw,440px);height:clamp(420px,44vw,640px);object-fit:cover;border-radius:28px;scroll-snap-align:start}
+.wtr{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card{background:#0e2b22;border-radius:30px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card img{width:100%;height:clamp(380px,38vw,560px);object-fit:cover}
+.step{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:22px;background:#123629}
+.step span{width:44px;height:44px;border-radius:50%;background:#1b5a37;display:grid;place-items:center;font:800 16px/1 "Unbounded",sans-serif}
+</style>
+<style>html,body{background:#0a211a}</style>
+</head>
+<body>
+<div id="vm-root" style="width:100%;background:#0e2b22;color:#eef3ef;font-family:Barlow,sans-serif">
+
+  <header style="position:relative;height:min(920px,100vh);min-height:640px">
+    <img data-slide="" src="assets/5630f8b5b8346358dccf5bc4b9cc797f.jpg" alt="Surfer deep in a green barrel, shot from the water" class="slide">
+    <img data-slide="" src="assets/5e08b1b86bd7801fc05d77ea26c777a3.jpg" alt="Black and white surfer carving a wave face" class="slide" style="opacity:0">
+    <img data-slide="" src="assets/8436b23dc8efbce1bd9a0b2531f09ecf.jpg" alt="Surfer inside a glassy barrel" class="slide" style="opacity:0">
+    <canvas data-reveal="" data-every="4600" class="wtr" aria-hidden="true"></canvas>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,43,34,.6) 0%,rgba(14,43,34,0) 16%,rgba(14,43,34,0) 52%,rgba(14,43,34,.9) 100%)"></div>
+    <nav class="wrap" style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap">
+      <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="Verdemare home" style="width:64px;height:64px"><span style="font:800 18px/1 'Unbounded',sans-serif">VERDEMARE</span></a>
+      <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap"><a href="#" class="navl">Sessions</a><a href="#" class="navl">Prices</a><a href="#" class="navl">Weddings</a><a href="#" class="navl">Work</a><a href="#" class="navl">About</a><a href="hotels.html" class="navl">Hotels</a><a href="#" class="btn" style="min-height:46px;padding:0 20px;font-size:12px;background:#e6782a;color:#0e2b22">Book</a></div>
+    </nav>
+    <div class="wrap" style="position:absolute;left:0;right:0;bottom:56px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:22px;max-width:820px">
+        <h1 style="margin:0;font:900 clamp(56px,8.4vw,128px)/.86 'Unbounded',sans-serif;text-transform:uppercase;letter-spacing:-.05em">Private surf sessions</h1>
+        <p class="p" style="color:#eef3ef;font-size:21px">In-water photo and video in Peniche. From 60€.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a href="#" class="btn" style="background:#e6782a;color:#0e2b22">Book your session</a><span class="chip">Swell 1.4 m · 11 s</span><span class="chip">Wind 8 km/h E</span><span class="chip" style="background:#e6782a;border-color:#e6782a;color:#0e2b22">Next good day · Thu 4</span></div>
+      </div>
+      <div style="position:relative;width:190px;height:190px;flex:none">
+        <svg class="spin" viewBox="0 0 200 200" width="190" height="190" aria-hidden="true" style="position:absolute;inset:0"><circle cx="100" cy="100" r="99" fill="#e6782a"></circle><defs><path id="r2dring" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"></path></defs><text style="font:800 15.5px 'Unbounded',sans-serif;letter-spacing:2.2px" fill="#0e2b22"><textPath href="#r2dring">IN THE WATER WITH YOU · PENICHE · FROM 60€ ·</textPath></text></svg>
+        <img src="assets/b404993eacfad31a4cde7a3d7e142bd1.png" alt="Verdemare octopus holding the badge" style="position:absolute;left:-105px;top:-146px;width:400px;height:400px;max-width:none;pointer-events:none">
+      </div>
+    </div>
+  </header>
+
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));align-items:center">
+    <img src="assets/ccda15955a437b2589b96418a500e27d.jpg" alt="Flavio walking out of the sea with his camera in its water housing" style="width:100%;height:min(880px,90vh);min-height:560px;object-fit:cover">
+    <div style="padding:64px clamp(24px,6vw,110px);display:flex;flex-direction:column;gap:24px">
+      <h2 class="h2">I'll be in the water with you</h2>
+      <p class="p">Surfer for twenty years, filmmaker by background, now I shoot from inside the water in Peniche. Close to every wave you catch.</p>
+      <a href="#" class="btn" style="border:1.5px solid #85b3a8;color:#eef3ef;align-self:flex-start">About me</a>
+    </div>
+  </section>
+
+  <section style="padding:128px 0 0;display:flex;flex-direction:column;gap:32px">
+    <div class="wrap" style="width:100%;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap"><h2 class="h2">Every wave you catch</h2><p class="p" style="font-size:17px;color:#85b3a8">Shot at water level, from inside the lineup</p></div>
+    <div class="rail" aria-label="Photos from Flavio's sessions">
+      <img src="assets/8436b23dc8efbce1bd9a0b2531f09ecf.jpg" alt="Surfer deep in a green barrel" style="object-position:35% 50%">
+      <img src="assets/4d52d89ee7999cb8513d71ac12ee123e.jpg" alt="Longboarder throwing spray">
+      <img src="assets/5e08b1b86bd7801fc05d77ea26c777a3.jpg" alt="Black and white surfer on a wave face">
+      <img src="assets/2ab79dda753048e59a7788382508bcc3.jpg" alt="Surfer airborne behind a white board">
+      <img src="assets/ef1cdbade51676bb11fe107e6177ad4d.jpg" alt="Surfer riding under the lip">
+      <img src="assets/7426d26484f3534ae13d2cea0e4443e1.jpg" alt="Bodyboarder inside a green tube">
+    </div>
+  </section>
+
+  <section style="padding:128px 0 0">
+    <div style="position:relative">
+      <img src="assets/8941d65b3377dfc3b2098fddca802ca2.jpg" alt="Surfer in an orange helmet, eyes at the waterline" style="width:100%;height:min(900px,92vh);min-height:560px;object-fit:cover;display:block">
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,43,34,.88) 0%,rgba(14,43,34,.4) 40%,rgba(14,43,34,0) 62%)"></div>
+      <div class="wrap" style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:28px">
+        <h2 class="h2" style="max-width:520px">Not just action shots</h2>
+        <div style="display:flex;gap:48px;flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;gap:8px"><span style="font:900 clamp(56px,6vw,88px)/1 'Unbounded',sans-serif;color:#e6782a;letter-spacing:-.05em">1–2</span><span style="font:600 18px/1.3 Barlow,sans-serif;max-width:180px">video clips of your best waves</span></div>
+          <div style="display:flex;flex-direction:column;gap:8px"><span style="font:900 clamp(56px,6vw,88px)/1 'Unbounded',sans-serif;color:#e6782a;letter-spacing:-.05em">4–5</span><span style="font:600 18px/1.3 Barlow,sans-serif;max-width:180px">portraits around the surf</span></div>
+        </div>
+        <p class="p" style="max-width:440px;color:#eef3ef">In every photo session, at no extra cost. Paddling out, waiting for a set, laughing after a good wave.</p>
+      </div>
+    </div>
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px">
+      <img src="assets/4b138a18cefb66d1cd1cc7c4b189fc65.jpg" alt="Black and white portrait of a surfer smiling on her board" style="width:100%;height:460px;object-fit:cover;border-radius:28px">
+      <img src="assets/190abc621554f580dd463a12d496be9e.jpg" alt="Surfer smiling, lying on his board" style="width:100%;height:460px;object-fit:cover;border-radius:28px">
+      <img src="assets/72ef25f1d2c189f45ebca749afe8990f.jpg" alt="Surfer walking out of the sea" style="width:100%;height:460px;object-fit:cover;border-radius:28px">
+    </div>
+  </section>
+
+  <section style="position:relative;margin-top:128px;background:#e6782a;border-radius:44px 44px 0 0;overflow:hidden">
+    <canvas data-caustic="" class="wtr" aria-hidden="true"></canvas>
+    <div class="wrap" style="position:relative;padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
+        <h2 class="h2" style="color:#0e2b22">Who's paddling out?</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#" class="btn" style="background:#0e2b22;color:#eef3ef">All prices</a><a href="#" class="btn" style="border:2px solid #0e2b22;color:#0e2b22">Gift a session</a></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+        <a href="solo.html" class="card"><img src="assets/23174d0b694ba97830fff5faa1511364.jpg" alt="Solo surfer riding toward the camera"><div style="padding:24px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 30px/1 'Unbounded',sans-serif;text-transform:uppercase">Solo</span><span style="font:800 17px/1 'Unbounded',sans-serif;color:#e6782a">from 60€</span></div><p class="p" style="font-size:17px">One surfer, every wave.</p><span style="font:600 15px/1.35 'Barlow Semi Condensed',sans-serif;color:#85b3a8">Photo 60€ · Video 100€</span></div></a>
+        <a href="#" class="card"><img src="assets/ce6a925d10b92ee9437b9d80bc1f7baa.jpg" alt="Two surfers laughing together in the water" style="object-position:55% 50%"><div style="padding:24px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 30px/1 'Unbounded',sans-serif;text-transform:uppercase">Couple</span><span style="font:800 17px/1 'Unbounded',sans-serif;color:#e6782a">from 90€</span></div><p class="p" style="font-size:17px">Two surfers, one session.</p><span style="font:600 15px/1.35 'Barlow Semi Condensed',sans-serif;color:#85b3a8">Photo 90€ (45€ each) · Video 140€ (70€ each)</span></div></a>
+        <a href="#" class="card"><img src="assets/2b94186b5746ec3104fca005476e89ac.jpg" alt="Four friends on their boards in the lineup" style="object-position:40% 50%"><div style="padding:24px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 30px/1 'Unbounded',sans-serif;text-transform:uppercase">Friends</span><span style="font:800 17px/1 'Unbounded',sans-serif;color:#e6782a">from 120€</span></div><p class="p" style="font-size:17px">Up to four surfers.</p><span style="font:600 15px/1.35 'Barlow Semi Condensed',sans-serif;color:#85b3a8">Photo 120–150€ · Video 180–220€</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="position:relative;height:min(860px,90vh);min-height:520px">
+    <img src="assets/500168095779e8ebd24f75e532b74fd7.jpg" alt="Bodyboarder throwing spray, frame from a reel" style="width:100%;height:100%;object-fit:cover">
+    <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,43,34,.85) 0%,rgba(14,43,34,0) 45%)"></div>
+    <button aria-label="Play the reel" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;border:0;background:#e6782a;display:grid;place-items:center"><svg width="36" height="40" viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2l15 9-15 9z" fill="#0e2b22"></path></svg></button>
+    <div class="wrap" style="position:absolute;left:0;right:0;bottom:48px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
+      <h2 class="h2" style="max-width:640px">Your hour, cut into a reel</h2>
+      <p class="p" style="color:#eef3ef;max-width:420px">One hour in the water with you, all your clips and a reel edited like this one · <span style="font:800 17px/1 'Unbounded',sans-serif;color:#e6782a">from 100€</span></p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:128px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px;align-items:center">
+    <img src="assets/52caf63395fdd1516dd44a99d853c016.jpg" alt="Surfer wading into the lineup under the palms" style="width:100%;height:680px;object-fit:cover;border-radius:32px">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <h2 class="h2">How it works</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+        <div class="step"><span style="color:#e6782a">1</span><p class="p" style="font-size:16px;color:#eef3ef">Book online and pay the 50% deposit</p></div>
+        <div class="step"><span style="color:#e6782a">2</span><p class="p" style="font-size:16px;color:#eef3ef">We pick the best day from the forecast</p></div>
+        <div class="step"><span style="color:#e6782a">3</span><p class="p" style="font-size:16px;color:#eef3ef">We shoot, in the water with you</p></div>
+        <div class="step"><span style="color:#e6782a">4</span><p class="p" style="font-size:16px;color:#eef3ef">You see your photos in your online gallery</p></div>
+        <div class="step"><span style="color:#e6782a">5</span><p class="p" style="font-size:16px;color:#eef3ef">You pay the balance right from there</p></div>
+        <div class="step"><span style="color:#e6782a">6</span><p class="p" style="font-size:16px;color:#eef3ef">You download everything, in full quality</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:128px;display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap"><h2 class="h2">My work</h2><a href="#" class="btn" style="background:#e6782a;color:#0e2b22">See my work</a></div>
+    <div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:min(300px,24vw);gap:14px">
+      <img src="assets/4593de1ec4e476aefb572cfd397ee1f3.jpg" alt="Barrel from inside" style="width:100%;height:100%;object-fit:cover;border-radius:26px;grid-column:span 7;grid-row:span 2">
+      <img src="assets/4b138a18cefb66d1cd1cc7c4b189fc65.jpg" alt="Black and white portrait" style="width:100%;height:100%;object-fit:cover;border-radius:26px;grid-column:span 5">
+      <img src="assets/4564c0545248a2f5a16891da5e67429b.jpg" alt="Surfer at golden hour" style="width:100%;height:100%;object-fit:cover;border-radius:26px;grid-column:span 5">
+      <img src="assets/2ab79dda753048e59a7788382508bcc3.jpg" alt="Surfer airborne" style="width:100%;height:100%;object-fit:cover;border-radius:26px;grid-column:span 12">
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:96px;padding-bottom:128px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));border-radius:32px;overflow:hidden;background:#1b5a37">
+      <img src="assets/fafd0f495a5b63379cc7c156fa45292f.jpg" alt="Hotel guests surfing together" style="width:100%;height:100%;min-height:380px;object-fit:cover">
+      <div style="padding:48px;display:flex;flex-direction:column;gap:18px;justify-content:center">
+        <span style="font:800 26px/1.1 'Unbounded',sans-serif;text-transform:uppercase">For hotels &amp; surf houses</span>
+        <p class="p" style="color:#e3eee7">Your guests surf all week and go home with no pictures of it. I shoot them from the water. 15% commission, nothing to manage.</p>
+        <a href="hotels.html" class="btn" style="border:1.5px solid #eef3ef;color:#eef3ef;align-self:flex-start">Partner with me →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#0a211a">
+    <div class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:20px"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="Verdemare logo" style="width:110px;height:110px"><p class="p" style="font-size:16px">In-water surf photo &amp; video<br>Peniche, Portugal</p></div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><a href="#" class="chip">WhatsApp</a><a href="#" class="chip">@verdemare.photo</a><a href="#" class="btn" style="background:#e6782a;color:#0e2b22">Book your session</a></div>
+    </div>
+  </footer>
+</div>
+<script>
+
+var VM_VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+var VM_REVEAL = 'precision mediump float;varying vec2 v;uniform sampler2D a,b;uniform vec2 ra,rb;uniform float t,k;'
+ + 'vec2 cv(vec2 u,vec2 s){return (u-.5)*s+.5;}'
+ + 'void main(){float f=mix(1.2,-.2,k);float d=v.y-f;float band=exp(-d*d*70.);float s=sin(k*3.14159);'
+ + 'vec2 o=vec2(sin(v.y*36.-t*5.)+.5*sin(v.x*21.+t*3.),cos(v.x*17.+t*4.))*.03*s*band;'
+ + 'float m=smoothstep(-.025,.025,d+.012*sin(v.x*18.+t*3.));'
+ + 'vec3 c=mix(texture2D(a,cv(v+o,ra)).rgb,texture2D(b,cv(v-o,rb)).rgb,m);'
+ + 'c+=vec3(.95,1.,.97)*band*s*.16;gl_FragColor=vec4(c,1.);}';
+var VM_CAUSTIC = 'precision mediump float;varying vec2 v;uniform float t;uniform vec2 res;'
+ + 'void main(){vec2 uv=v*vec2(res.x/res.y,1.)*.75;float tm=t*.18+23.;vec2 p=mod(uv*6.28318,6.28318)-250.;vec2 i=p;float c=1.;'
+ + 'for(int n=0;n<4;n++){float tt=tm*(1.-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));'
+ + 'c+=1./length(vec2(p.x/(sin(i.x+tt)/.005),p.y/(cos(i.y+tt)/.005)));}'
+ + 'c/=4.;c=1.17-pow(c,1.4);float l=clamp(pow(abs(c),8.),0.,1.);gl_FragColor=vec4(1.,.96,.86,l*.38);}';
+
+class Component extends DCLogic {
+  renderVals() {
+    return { orange: this.props.orange ?? '#e6782a' };
+  }
+  componentDidMount() { this._tries = 0; this._stops = []; this._boot(); }
+  componentWillUnmount() { this._dead = true; this._stops.forEach(function (f) { f(); }); }
+  _boot() {
+    var self = this;
+    if (this._dead || this._booted) return;
+    var r = document.querySelectorAll('canvas[data-reveal]'), c = document.querySelectorAll('canvas[data-caustic]');
+    if (!r.length && !c.length) { if (this._tries++ < 40) setTimeout(function () { self._boot(); }, 250); return; }
+    this._booted = true;
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    r.forEach(function (el) { self._stops.push(self._reveal(el, still)); });
+    c.forEach(function (el) { self._stops.push(self._caustic(el, still)); });
+  }
+  _prog(gl, fs) {
+    function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }
+    var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VM_VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+    return pr;
+  }
+  _fit(c) { var d = Math.min(2, window.devicePixelRatio || 1), w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } }
+  _reveal(c, still) {
+    var self = this, dead = false, raf = 0, timer = 0;
+    var imgs = Array.prototype.slice.call(c.parentNode.querySelectorAll('img[data-slide]'));
+    var gl = imgs.length > 1 && c.getContext('webgl', { antialias: false });
+    if (!gl) return function () {};
+    var pr = this._prog(gl, VM_REVEAL); if (!pr) return function () {};
+    var U = function (n) { return gl.getUniformLocation(pr, n); };
+    var u = { a: U('a'), b: U('b'), ra: U('ra'), rb: U('rb'), t: U('t'), k: U('k') };
+    gl.uniform1i(u.a, 0); gl.uniform1i(u.b, 1);
+    Promise.all(imgs.map(function (im) {
+      return new Promise(function (res) { var x = new Image(); x.crossOrigin = 'anonymous'; x.onload = function () { res(x); }; x.onerror = function () { res(null); }; x.src = im.currentSrc || im.src; });
+    })).then(function (list) {
+      if (dead) return;
+      var tex = [];
+      try {
+        list.forEach(function (x) {
+          if (!x) throw new Error('img');
+          var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, x);
+          tex.push({ t: t, r: x.naturalWidth / x.naturalHeight });
+        });
+      } catch (e) { return; }
+      var i = 0;
+      function draw(k, tm) {
+        self._fit(c); gl.viewport(0, 0, c.width, c.height);
+        var R = c.width / c.height, A = tex[i], B = tex[(i + 1) % tex.length];
+        var cov = function (r) { return R > r ? [1, r / R] : [R / r, 1]; };
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A.t); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B.t);
+        gl.uniform2fv(u.ra, cov(A.r)); gl.uniform2fv(u.rb, cov(B.r)); gl.uniform1f(u.k, k); gl.uniform1f(u.t, tm);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      draw(0, 0); c.style.opacity = '1';
+      if (still) return;
+      var every = +(c.getAttribute('data-every') || 4200);
+      function go() {
+        var t0 = performance.now();
+        function step(now) {
+          if (dead) return;
+          var k = Math.min(1, (now - t0) / 1700), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          draw(e, now / 1000);
+          if (k < 1) raf = requestAnimationFrame(step); else { i = (i + 1) % tex.length; draw(0, 0); timer = setTimeout(go, every); }
+        }
+        raf = requestAnimationFrame(step);
+      }
+      timer = setTimeout(go, every);
+    });
+    return function () { dead = true; cancelAnimationFrame(raf); clearTimeout(timer); };
+  }
+  _caustic(c, still) {
+    var self = this, dead = false, raf = 0, vis = true;
+    var gl = c.getContext('webgl', { premultipliedAlpha: false, alpha: true });
+    if (!gl) return function () {};
+    var pr = this._prog(gl, VM_CAUSTIC); if (!pr) return function () {};
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    var ut = gl.getUniformLocation(pr, 't'), ur = gl.getUniformLocation(pr, 'res');
+    function frame(now) { self._fit(c); gl.viewport(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(ut, now / 1000); gl.uniform2f(ur, c.width, c.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    function loop() { cancelAnimationFrame(raf); raf = requestAnimationFrame(function f(now) { if (dead || !vis) return; frame(now); raf = requestAnimationFrame(f); }); }
+    frame(9000); c.style.opacity = '1';
+    var io = window.IntersectionObserver ? new IntersectionObserver(function (e) { vis = e[0].isIntersecting; if (vis && !still) loop(); }) : null;
+    if (io) io.observe(c); else if (!still) loop();
+    return function () { dead = true; cancelAnimationFrame(raf); if (io) io.disconnect(); };
+  }
+}
+
+
+class DCLogic { constructor(){ this.props = {}; this.state = {}; } setState(){} forceUpdate(){} }
+function vmLookup(scope, path){ return path.split('.').reduce(function(o,k){ return o == null ? undefined : o[k]; }, scope); }
+function vmExpand(html, scope){
+  var out = '', i = 0;
+  while (true) {
+    var open = html.indexOf('<sc-for', i);
+    if (open < 0) { out += vmHoles(html.slice(i), scope); break; }
+    out += vmHoles(html.slice(i, open), scope);
+    var tagEnd = html.indexOf('>', open);
+    var tag = html.slice(open, tagEnd + 1);
+    var depth = 1, j = tagEnd + 1;
+    while (depth > 0) {
+      var no = html.indexOf('<sc-for', j), nc = html.indexOf('</sc-for>', j);
+      if (no >= 0 && no < nc) { depth++; j = no + 7; } else { depth--; j = nc + 9; }
+    }
+    var inner = html.slice(tagEnd + 1, j - 9);
+    var listPath = (tag.match(/list="\{\{\s*([^}\s]+)\s*\}\}"/) || [])[1];
+    var as = (tag.match(/as="([^"]+)"/) || [])[1] || 'item';
+    var list = vmLookup(scope, listPath) || [];
+    list.forEach(function(item, idx){ var s = Object.assign({}, scope); s[as] = item; s.$index = idx; out += vmExpand(inner, s); });
+    i = j;
+  }
+  return out;
+}
+function vmHoles(s, scope){ return s.replace(/\{\{\s*([^}\s]+)\s*\}\}/g, function(m, p){ var v = vmLookup(scope, p); return v == null ? '' : String(v); }); }
+document.addEventListener('DOMContentLoaded', function(){
+  var c = new Component();
+  var root = document.getElementById('vm-root');
+  if (root.innerHTML.indexOf('<sc-for') >= 0 || root.innerHTML.indexOf('{{') >= 0) root.innerHTML = vmExpand(root.innerHTML, c.renderVals());
+  document.querySelectorAll('video[data-autoplay]').forEach(function(v){ v.muted = true; });
+  c.componentDidMount();
+});
+
+</script>
+</body>
+</html>
