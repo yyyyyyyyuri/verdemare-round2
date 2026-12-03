@@ -24,29 +24,31 @@ a{color:#eef3ef}a:hover{color:#ffffff}
 .p{margin:0;font:400 19px/1.55 "Barlow",sans-serif;color:#d6e2da;max-width:56ch;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;font:700 14px/1 "Unbounded",sans-serif;text-transform:uppercase;text-decoration:none;border-radius:16px}
 .navl{font:600 15px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#eef3ef}
-.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;border:1.5px solid rgba(238,243,239,.5);font:600 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#eef3ef;background:rgba(14,43,34,.35)}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:999px;border:1.5px solid rgba(238,243,239,.5);font:600 14px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#eef3ef;background:rgba(20,58,45,.35)}
 .rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 40px 8px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .rail img{flex:none;width:clamp(280px,30vw,440px);height:clamp(420px,44vw,640px);object-fit:cover;border-radius:28px;scroll-snap-align:start}
 .wtr{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
 .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card{background:#0e2b22;border-radius:30px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card{background:#143a2d;border-radius:30px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
 .card img{width:100%;height:clamp(380px,38vw,560px);object-fit:cover}
-.step{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:22px;background:#123629}
-.step span{width:44px;height:44px;border-radius:50%;background:#1b5a37;display:grid;place-items:center;font:800 16px/1 "Unbounded",sans-serif}
+.step{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:22px;background:#194636}
+.step span{width:44px;height:44px;border-radius:50%;background:#226843;display:grid;place-items:center;font:800 16px/1 "Unbounded",sans-serif}
+.badge{transition:transform .25s}.badge:hover{transform:scale(1.06)}
+@media (prefers-reduced-motion:reduce){.badge{transition:none}}
 </style>
-<style>html,body{background:#0a211a}</style>
+<style>html,body{background:#0f2e24}</style>
 <script src="assets/morphdom-umd.min.js"></script>
 </head>
 <body>
-<div id="vm-root" style="width:100%;background:#0e2b22;color:#eef3ef;font-family:Barlow,sans-serif">
+<div id="vm-root" style="width:100%;background:#143a2d;color:#eef3ef;font-family:Barlow,sans-serif">
 
   <header style="position:relative;height:min(920px,100vh);min-height:640px">
     <img data-slide="" src="assets/5630f8b5b8346358dccf5bc4b9cc797f.jpg" alt="Surfer deep in a green barrel, shot from the water" class="slide">
     <img data-slide="" src="assets/5e08b1b86bd7801fc05d77ea26c777a3.jpg" alt="Black and white surfer carving a wave face" class="slide" style="opacity:0">
     <img data-slide="" src="assets/8436b23dc8efbce1bd9a0b2531f09ecf.jpg" alt="Surfer inside a glassy barrel" class="slide" style="opacity:0">
     <canvas data-reveal="" data-every="4600" class="wtr" aria-hidden="true"></canvas>
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,43,34,.6) 0%,rgba(14,43,34,0) 16%,rgba(14,43,34,0) 52%,rgba(14,43,34,.9) 100%)"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,58,45,.6) 0%,rgba(20,58,45,0) 16%,rgba(20,58,45,0) 52%,rgba(20,58,45,.9) 100%)"></div>
     <nav class="wrap" style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap">
       <a href="#" style="display:flex;align-items:center;gap:12px;text-decoration:none"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="Verdemare home" style="width:64px;height:64px"><span style="font:800 18px/1 'Unbounded',sans-serif">VERDEMARE</span></a>
       <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap"><a href="#" class="navl">Sessions</a><a href="d-prices.html" class="navl">Prices</a><a href="d-weddings.html" class="navl">Weddings</a><a href="#" class="navl">Work</a><a href="d-about.html" class="navl">About</a><a href="d-hotels.html" class="navl">Hotels</a><a href="d-booking.html" class="btn" style="min-height:46px;padding:0 20px;font-size:12px;background:#e6782a;color:#0e2b22">Book</a></div>
@@ -57,24 +59,39 @@ a{color:#eef3ef}a:hover{color:#ffffff}
         <p class="p" style="color:#eef3ef;font-size:21px">In-water photo and video in Peniche. From 60€.</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><a href="d-booking.html" class="btn" style="background:#e6782a;color:#0e2b22">Book your session</a><span class="chip">Swell 1.4 m · 11 s</span><span class="chip">Wind 8 km/h E</span><span class="chip" style="background:#e6782a;border-color:#e6782a;color:#0e2b22">Next good day · Thu 4</span></div>
       </div>
-      <div style="position:relative;width:190px;height:190px;flex:none">
-        <svg class="spin" viewBox="0 0 200 200" width="190" height="190" aria-hidden="true" style="position:absolute;inset:0"><circle cx="100" cy="100" r="99" fill="#e6782a"></circle><defs><path id="r2dring" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"></path></defs><text style="font:800 15.5px 'Unbounded',sans-serif;letter-spacing:2.2px" fill="#0e2b22"><textPath href="#r2dring">IN THE WATER WITH YOU · PENICHE · FROM 60€ ·</textPath></text></svg>
+      <a href="d-booking.html" class="badge" aria-label="Book a session, from 60€" style="position:relative;display:block;width:190px;height:190px;flex:none">
+        <svg class="spin" viewBox="0 0 200 200" width="190" height="190" aria-hidden="true" style="position:absolute;inset:0"><circle cx="100" cy="100" r="99" fill="#e6782a"></circle><defs><path id="r2dring" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"></path></defs><text style="font:800 13px 'Unbounded',sans-serif;letter-spacing:0px" fill="#0e2b22"><textPath href="#r2dring" textLength="496" lengthAdjust="spacing">IN THE WATER WITH YOU · PENICHE · FROM 60€ ·</textPath></text></svg>
         <img src="assets/b404993eacfad31a4cde7a3d7e142bd1.png" alt="Verdemare octopus holding the badge" style="position:absolute;left:-105px;top:-146px;width:400px;height:400px;max-width:none;pointer-events:none">
-      </div>
+      </a>
     </div>
   </header>
 
-  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));align-items:center">
+  <section style="position:relative;margin-top:56px;background:#e6782a;border-radius:44px 44px 0 0;overflow:hidden">
+    <canvas data-caustic="" class="wtr" aria-hidden="true"></canvas>
+    <div class="wrap" style="position:relative;padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
+        <h2 class="h2" style="color:#0e2b22">Who's paddling out?</h2>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="d-prices.html" class="btn" style="background:#143a2d;color:#eef3ef">All prices</a><a href="d-gift.html" class="btn" style="border:2px solid #0e2b22;color:#0e2b22">Gift a session</a></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+        <a href="d-solo.html" class="card"><img src="assets/23174d0b694ba97830fff5faa1511364.jpg" alt="Solo surfer riding toward the camera"><div style="padding:24px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 30px/1 'Unbounded',sans-serif;text-transform:uppercase">Solo</span><span style="font:800 17px/1 'Unbounded',sans-serif;color:#e6782a">from 60€</span></div><p class="p" style="font-size:17px">One surfer, every wave.</p><span style="font:600 15px/1.35 'Barlow Semi Condensed',sans-serif;color:#a3c9bf">Photo 60€ · Video 100€</span></div></a>
+        <a href="d-couple.html" class="card"><img src="assets/ce6a925d10b92ee9437b9d80bc1f7baa.jpg" alt="Two surfers laughing together in the water" style="object-position:55% 50%"><div style="padding:24px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 30px/1 'Unbounded',sans-serif;text-transform:uppercase">Couple</span><span style="font:800 17px/1 'Unbounded',sans-serif;color:#e6782a">from 90€</span></div><p class="p" style="font-size:17px">Two surfers, one session.</p><span style="font:600 15px/1.35 'Barlow Semi Condensed',sans-serif;color:#a3c9bf">Photo 90€ (45€ each) · Video 140€ (70€ each)</span></div></a>
+        <a href="d-friends.html" class="card"><img src="assets/2b94186b5746ec3104fca005476e89ac.jpg" alt="Four friends on their boards in the lineup" style="object-position:40% 50%"><div style="padding:24px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 30px/1 'Unbounded',sans-serif;text-transform:uppercase">Friends</span><span style="font:800 17px/1 'Unbounded',sans-serif;color:#e6782a">from 120€</span></div><p class="p" style="font-size:17px">Up to four surfers.</p><span style="font:600 15px/1.35 'Barlow Semi Condensed',sans-serif;color:#a3c9bf">Photo 120–150€ · Video 180–220€</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-top:128px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));align-items:center">
     <img src="assets/ccda15955a437b2589b96418a500e27d.jpg" alt="Flavio walking out of the sea with his camera in its water housing" style="width:100%;height:min(880px,90vh);min-height:560px;object-fit:cover">
     <div style="padding:64px clamp(24px,6vw,110px);display:flex;flex-direction:column;gap:24px">
       <h2 class="h2">I'll be in the water with you</h2>
       <p class="p">Surfer for twenty years, filmmaker by background, now I shoot from inside the water in Peniche. Close to every wave you catch.</p>
-      <a href="d-about.html" class="btn" style="border:1.5px solid #85b3a8;color:#eef3ef;align-self:flex-start">About me</a>
+      <a href="d-about.html" class="btn" style="border:1.5px solid #a3c9bf;color:#eef3ef;align-self:flex-start">About me</a>
     </div>
   </section>
 
   <section style="padding:128px 0 0;display:flex;flex-direction:column;gap:32px">
-    <div class="wrap" style="width:100%;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap"><h2 class="h2">Every wave you catch</h2><p class="p" style="font-size:17px;color:#85b3a8">Shot at water level, from inside the lineup</p></div>
+    <div class="wrap" style="width:100%;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap"><h2 class="h2">Every wave you catch</h2><p class="p" style="font-size:17px;color:#a3c9bf">Shot at water level, from inside the lineup</p></div>
     <div class="rail" aria-label="Photos from Flavio's sessions">
       <img src="assets/8436b23dc8efbce1bd9a0b2531f09ecf.jpg" alt="Surfer deep in a green barrel" style="object-position:35% 50%">
       <img src="assets/4d52d89ee7999cb8513d71ac12ee123e.jpg" alt="Longboarder throwing spray">
@@ -88,7 +105,7 @@ a{color:#eef3ef}a:hover{color:#ffffff}
   <section style="padding:128px 0 0">
     <div style="position:relative">
       <img src="assets/8941d65b3377dfc3b2098fddca802ca2.jpg" alt="Surfer in an orange helmet, eyes at the waterline" style="width:100%;height:min(900px,92vh);min-height:560px;object-fit:cover;display:block">
-      <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,43,34,.88) 0%,rgba(14,43,34,.4) 40%,rgba(14,43,34,0) 62%)"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,58,45,.88) 0%,rgba(20,58,45,.4) 40%,rgba(20,58,45,0) 62%)"></div>
       <div class="wrap" style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:28px">
         <h2 class="h2" style="max-width:520px">Not just action shots</h2>
         <div style="display:flex;gap:48px;flex-wrap:wrap">
@@ -105,24 +122,11 @@ a{color:#eef3ef}a:hover{color:#ffffff}
     </div>
   </section>
 
-  <section style="position:relative;margin-top:128px;background:#e6782a;border-radius:44px 44px 0 0;overflow:hidden">
-    <canvas data-caustic="" class="wtr" aria-hidden="true"></canvas>
-    <div class="wrap" style="position:relative;padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:40px">
-      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
-        <h2 class="h2" style="color:#0e2b22">Who's paddling out?</h2>
-        <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="d-prices.html" class="btn" style="background:#0e2b22;color:#eef3ef">All prices</a><a href="d-gift.html" class="btn" style="border:2px solid #0e2b22;color:#0e2b22">Gift a session</a></div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
-        <a href="d-solo.html" class="card"><img src="assets/23174d0b694ba97830fff5faa1511364.jpg" alt="Solo surfer riding toward the camera"><div style="padding:24px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 30px/1 'Unbounded',sans-serif;text-transform:uppercase">Solo</span><span style="font:800 17px/1 'Unbounded',sans-serif;color:#e6782a">from 60€</span></div><p class="p" style="font-size:17px">One surfer, every wave.</p><span style="font:600 15px/1.35 'Barlow Semi Condensed',sans-serif;color:#85b3a8">Photo 60€ · Video 100€</span></div></a>
-        <a href="d-couple.html" class="card"><img src="assets/ce6a925d10b92ee9437b9d80bc1f7baa.jpg" alt="Two surfers laughing together in the water" style="object-position:55% 50%"><div style="padding:24px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 30px/1 'Unbounded',sans-serif;text-transform:uppercase">Couple</span><span style="font:800 17px/1 'Unbounded',sans-serif;color:#e6782a">from 90€</span></div><p class="p" style="font-size:17px">Two surfers, one session.</p><span style="font:600 15px/1.35 'Barlow Semi Condensed',sans-serif;color:#85b3a8">Photo 90€ (45€ each) · Video 140€ (70€ each)</span></div></a>
-        <a href="d-friends.html" class="card"><img src="assets/2b94186b5746ec3104fca005476e89ac.jpg" alt="Four friends on their boards in the lineup" style="object-position:40% 50%"><div style="padding:24px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 30px/1 'Unbounded',sans-serif;text-transform:uppercase">Friends</span><span style="font:800 17px/1 'Unbounded',sans-serif;color:#e6782a">from 120€</span></div><p class="p" style="font-size:17px">Up to four surfers.</p><span style="font:600 15px/1.35 'Barlow Semi Condensed',sans-serif;color:#85b3a8">Photo 120–150€ · Video 180–220€</span></div></a>
-      </div>
-    </div>
-  </section>
+  
 
   <section style="position:relative;height:min(860px,90vh);min-height:520px">
     <img src="assets/500168095779e8ebd24f75e532b74fd7.jpg" alt="Bodyboarder throwing spray, frame from a reel" style="width:100%;height:100%;object-fit:cover">
-    <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,43,34,.85) 0%,rgba(14,43,34,0) 45%)"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,58,45,.85) 0%,rgba(20,58,45,0) 45%)"></div>
     <button aria-label="Play the reel" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;border:0;background:#e6782a;display:grid;place-items:center"><svg width="36" height="40" viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2l15 9-15 9z" fill="#0e2b22"></path></svg></button>
     <div class="wrap" style="position:absolute;left:0;right:0;bottom:48px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
       <h2 class="h2" style="max-width:640px">Your hour, cut into a reel</h2>
@@ -156,7 +160,7 @@ a{color:#eef3ef}a:hover{color:#ffffff}
   </section>
 
   <section class="wrap" style="padding-top:96px;padding-bottom:128px">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));border-radius:32px;overflow:hidden;background:#1b5a37">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));border-radius:32px;overflow:hidden;background:#226843">
       <img src="assets/fafd0f495a5b63379cc7c156fa45292f.jpg" alt="Hotel guests surfing together" style="width:100%;height:100%;min-height:380px;object-fit:cover">
       <div style="padding:48px;display:flex;flex-direction:column;gap:18px;justify-content:center">
         <span style="font:800 26px/1.1 'Unbounded',sans-serif;text-transform:uppercase">For hotels &amp; surf houses</span>
@@ -166,7 +170,7 @@ a{color:#eef3ef}a:hover{color:#ffffff}
     </div>
   </section>
 
-  <footer style="background:#0a211a">
+  <footer style="background:#0f2e24">
     <div class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
       <div style="display:flex;align-items:center;gap:20px"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="Verdemare logo" style="width:110px;height:110px"><p class="p" style="font-size:16px">In-water surf photo &amp; video<br>Peniche, Portugal</p></div>
       <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><a href="#" class="chip">WhatsApp</a><a href="#" class="chip">@verdemare.photo</a><a href="d-booking.html" class="btn" style="background:#e6782a;color:#0e2b22">Book your session</a></div>
@@ -214,16 +218,30 @@ function vmRender(){
   var next = vmRoot.cloneNode(false); next.innerHTML = vmExpand(vmTpl, vmC.renderVals());
   morphdom(vmRoot, next, { onBeforeElUpdated: function(a, b){ return !(a.tagName === 'CANVAS' || a.tagName === 'VIDEO' || a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT'); } });
 }
-var VM_MENU = [["desktop.html", "Home"], ["d-solo.html", "Solo"], ["d-couple.html", "Couple"], ["d-friends.html", "Friends"], ["d-prices.html", "Prices"], ["d-booking.html", "Book"], ["d-gift.html", "Gift"], ["d-reels.html", "Video reels"], ["d-work.html", "Work"], ["d-photos.html", "Find your photos"], ["d-about.html", "About"], ["d-weddings.html", "Weddings"], ["d-hotels.html", "Hotels & surf houses"], ["d-work-with-me.html", "Work with me"], ["desktop.html", "Desktop home"]];
+var VM_MENU = {"home": "desktop.html", "book": "d-booking.html", "sessions": [["d-solo.html", "Solo", "from 60€"], ["d-couple.html", "Couple", "from 90€"], ["d-friends.html", "Friends", "from 120€"]], "main": [["d-prices.html", "Prices"], ["d-work.html", "Work"], ["d-reels.html", "Video reels"], ["d-photos.html", "Find your photos"], ["d-about.html", "About Flavio"]], "more": [["d-weddings.html", "Surf weddings"], ["d-gift.html", "Gift a session"], ["d-hotels.html", "Hotels &amp; surf houses"], ["d-work-with-me.html", "Work with me"]]};
 function vmMenu(){
+  var here = location.pathname.split('/').pop() || 'index.html';
   var o = document.createElement('div');
-  o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Site menu');
-  o.style.cssText = 'position:fixed;inset:0;z-index:50;background:#0a211a;color:#eef3ef;overflow:auto;padding:max(16px,env(safe-area-inset-top)) 20px 40px;display:flex;flex-direction:column;gap:4px';
-  var head = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#eef3ef"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="" style="width:48px;height:48px"><span style="font:800 15px/1 Unbounded,sans-serif">VERDEMARE</span></a><button type="button" aria-label="Close menu" data-close style="width:48px;height:48px;border:0;border-radius:50%;background:#123629;color:#eef3ef;font:800 20px/1 Unbounded,sans-serif">×</button></div>';
-  o.innerHTML = head + VM_MENU.map(function(p){ var here = location.pathname.split('/').pop() === p[0]; return '<a href="' + p[0] + '" style="display:block;padding:12px 0;border-bottom:1px solid rgba(133,179,168,.25);font:800 24px/1.1 Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.02em;text-decoration:none;color:' + (here ? '#e6782a' : '#eef3ef') + '">' + p[1] + '</a>'; }).join('');
-  o.addEventListener('click', function(e){ if (e.target.closest('[data-close]')) o.remove(); });
-  document.addEventListener('keydown', function esc(e){ if (e.key === 'Escape') { o.remove(); document.removeEventListener('keydown', esc); } });
-  document.body.appendChild(o); o.querySelector('[data-close]').focus();
+  o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Site menu');
+  o.style.cssText = 'position:fixed;inset:0;z-index:50;background:#0f2e24;color:#eef3ef;overflow:auto;opacity:0;transition:opacity .2s';
+  function big(p){ var on = here === p[0]; return '<a href="' + p[0] + '"' + (on ? ' aria-current="page"' : '') + ' style="display:flex;justify-content:space-between;align-items:center;min-height:60px;border-bottom:1px solid rgba(163,201,191,.22);font:800 26px/1 Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.03em;text-decoration:none;color:' + (on ? '#e6782a' : '#eef3ef') + '">' + p[1] + '<span aria-hidden="true" style="font:600 20px/1 Barlow,sans-serif;color:#a3c9bf">→</span></a>'; }
+  function chip(p){ var on = here === p[0]; return '<a href="' + p[0] + '"' + (on ? ' aria-current="page"' : '') + ' style="flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:84px;padding:12px;border-radius:16px;text-decoration:none;background:' + (on ? '#e6782a' : '#194636') + ';color:' + (on ? '#0e2b22' : '#eef3ef') + '"><b style="font:800 15px/1 Unbounded,sans-serif;text-transform:uppercase">' + p[1] + '</b><span style="font:600 13px/1 Barlow Semi Condensed,sans-serif;letter-spacing:.03em;opacity:.85">' + p[2] + '</span></a>'; }
+  function small(p){ var on = here === p[0]; return '<a href="' + p[0] + '"' + (on ? ' aria-current="page"' : '') + ' style="display:flex;align-items:center;min-height:48px;font:600 17px/1.2 Barlow,sans-serif;text-decoration:none;color:' + (on ? '#e6782a' : '#d6e2da') + '">' + p[1] + '</a>'; }
+  o.innerHTML = '<div style="max-width:560px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 20px 32px;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:26px">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center"><a href="' + VM_MENU.home + '" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#eef3ef"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="" style="width:48px;height:48px"><span style="font:800 15px/1 Unbounded,sans-serif">VERDEMARE</span></a><button type="button" aria-label="Close menu" data-close style="width:48px;height:48px;border:0;border-radius:50%;background:#194636;color:#eef3ef;display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="#eef3ef" stroke-width="2.6" stroke-linecap="round"></path></svg></button></div>'
+    + '<div style="display:flex;flex-direction:column;gap:10px"><span style="font:600 14px/1 Barlow Semi Condensed,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a3c9bf">Sessions</span><div style="display:flex;gap:8px">' + VM_MENU.sessions.map(chip).join('') + '</div></div>'
+    + '<nav aria-label="Main">' + VM_MENU.main.map(big).join('') + '</nav>'
+    + '<nav aria-label="More" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px">' + VM_MENU.more.map(small).join('') + '</nav>'
+    + '<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px"><a href="' + VM_MENU.book + '" style="display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:16px;background:#e6782a;color:#0e2b22;font:800 15px/1 Unbounded,sans-serif;text-transform:uppercase;text-decoration:none">Book your session</a>'
+    + '<div style="display:flex;justify-content:center;gap:24px"><a href="#" style="display:flex;align-items:center;min-height:44px;font:600 15px/1 Barlow,sans-serif;color:#d6e2da">WhatsApp</a><a href="#" style="display:flex;align-items:center;min-height:44px;font:600 15px/1 Barlow,sans-serif;color:#d6e2da">@verdemare.photo</a></div></div>'
+    + '</div>';
+  var prev = document.activeElement;
+  function close(){ o.remove(); document.documentElement.style.overflow = ''; document.removeEventListener('keydown', esc); if (prev && prev.focus) prev.focus(); }
+  function esc(e){ if (e.key === 'Escape') close(); }
+  o.addEventListener('click', function(e){ if (e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', esc);
+  document.documentElement.style.overflow = 'hidden';
+  document.body.appendChild(o); requestAnimationFrame(function(){ o.style.opacity = '1'; }); o.querySelector('[data-close]').focus();
 }
 document.addEventListener('DOMContentLoaded', function(){
   vmC = new Component();
@@ -245,11 +263,9 @@ document.addEventListener('DOMContentLoaded', function(){
 var VM_VS = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 var VM_REVEAL = 'precision mediump float;varying vec2 v;uniform sampler2D a,b;uniform vec2 ra,rb;uniform float t,k;'
  + 'vec2 cv(vec2 u,vec2 s){return (u-.5)*s+.5;}'
- + 'void main(){float f=mix(1.2,-.2,k);float d=v.y-f;float band=exp(-d*d*70.);float s=sin(k*3.14159);'
- + 'vec2 o=vec2(sin(v.y*36.-t*5.)+.5*sin(v.x*21.+t*3.),cos(v.x*17.+t*4.))*.03*s*band;'
- + 'float m=smoothstep(-.025,.025,d+.012*sin(v.x*18.+t*3.));'
- + 'vec3 c=mix(texture2D(a,cv(v+o,ra)).rgb,texture2D(b,cv(v-o,rb)).rgb,m);'
- + 'c+=vec3(.95,1.,.97)*band*s*.16;gl_FragColor=vec4(c,1.);}';
+ + 'void main(){float s=sin(k*3.14159);vec2 o=vec2(sin(v.y*9.+t*1.3),cos(v.x*8.+t*1.1))*.004*s;'
+ + 'float m=smoothstep(0.,1.,k);'
+ + 'vec3 c=mix(texture2D(a,cv(v+o,ra)).rgb,texture2D(b,cv(v-o,rb)).rgb,m);gl_FragColor=vec4(c,1.);}';
 var VM_CAUSTIC = 'precision mediump float;varying vec2 v;uniform float t;uniform vec2 res;'
  + 'void main(){vec2 uv=v*vec2(res.x/res.y,1.)*.75;float tm=t*.18+23.;vec2 p=mod(uv*6.28318,6.28318)-250.;vec2 i=p;float c=1.;'
  + 'for(int n=0;n<4;n++){float tt=tm*(1.-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));'
@@ -322,7 +338,7 @@ class Component extends DCLogic {
         var t0 = performance.now();
         function step(now) {
           if (dead) return;
-          var k = Math.min(1, (now - t0) / 1700), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+          var k = Math.min(1, (now - t0) / 1400), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
           draw(e, now / 1000);
           if (k < 1) raf = requestAnimationFrame(step); else { i = (i + 1) % tex.length; draw(0, 0); timer = setTimeout(go, every); }
         }
