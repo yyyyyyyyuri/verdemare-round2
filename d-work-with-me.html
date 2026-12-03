@@ -40,6 +40,23 @@ a{color:#eef3ef}a:hover{color:#ffffff}
 .fld label{font:600 15px/1.2 Barlow,sans-serif;color:#0e2b22}
 .fld input,.fld select{box-sizing:border-box;width:100%;min-height:56px;border-radius:14px;border:2px solid #0e2b22;background:transparent;color:#0e2b22;font:500 17px/1 Barlow,sans-serif;padding:0 16px}
 .fld input::placeholder{color:rgba(20,58,45,.62)}
+/* vm-motion */
+@keyframes vmUp{from{opacity:0;translate:0 26px}to{opacity:1;translate:none}}
+@keyframes vmImg{from{opacity:0;translate:0 44px}to{opacity:1;translate:none}}
+@media (prefers-reduced-motion:no-preference){
+header :is(h1,.p,.btn,.chip){animation:vmUp .9s cubic-bezier(.2,.7,.2,1) both}
+header .p{animation-delay:.12s}
+header :is(.btn,.chip){animation-delay:.24s}
+@supports (animation-timeline:view()){
+section :is(.h2,.h3,.p,.btn,.chip,.cap,.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) *),footer>*{animation:vmUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(2){animation-range:entry 6% entry 66%}
+section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(3){animation-range:entry 12% entry 72%}
+section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(4){animation-range:entry 18% entry 78%}
+section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) img):not([aria-hidden="true"]){animation:vmImg linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+}
+@media (hover:hover){section :is(.card,.tile,.reel,.get,.step){transition:transform .25s cubic-bezier(.2,.7,.2,1)}section :is(.card,.tile,.reel,.get,.step):hover{transform:translateY(-4px)}}
+}
+/* /vm-motion */
 </style>
 <style>html,body{background:#0f2e24}</style>
 <script src="assets/morphdom-umd.min.js"></script>
