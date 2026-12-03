@@ -20,7 +20,10 @@ h2{margin:48px 0 16px;font:800 18px/1.1 Unbounded,sans-serif;text-transform:uppe
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px}
 a.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--foam);background:var(--panel);border-radius:20px;overflow:hidden;padding-bottom:14px;transition:transform .2s}
 a.card:hover{transform:translateY(-3px)}
-a.card:focus-visible,.start:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.dl{display:flex;flex-wrap:wrap;gap:10px}
+.dl a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--panel);color:var(--foam);text-decoration:none;font:600 15px/1 Barlow,sans-serif}
+.dl a:hover{background:#1b5a37}
+.dl a:focus-visible,a.card:focus-visible,.start:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 a.card img{width:100%;aspect-ratio:3/4;object-fit:cover}
 a.card b{font:800 14px/1.15 Unbounded,sans-serif;text-transform:uppercase;padding:0 14px}
 a.card span{font-size:14px;color:var(--glass);padding:0 14px;margin-top:-4px}
@@ -31,8 +34,9 @@ a.card span{font-size:14px;color:var(--glass);padding:0 14px;margin-top:-4px}
 <body>
 <div class="wrap">
   <header><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="Verdemare logo"><h1>Verdemare<br>Round 2</h1></header>
-  <p class="lede">Website refresh, design round 2: every page, linked together. Images first, a longer story scroll, water shaders, a step-by-step booking and the orange back in the identity. The mobile pages are designed at phone width, so they look best on a phone. Use the menu button on any page to jump around.</p>
+  <p class="lede">Website refresh, design round 2: every page, linked together. Images first, a longer story scroll, water shaders, a step-by-step booking and the orange back in the identity. Every page now has a mobile and a desktop version. Open any link and you get the right one for your screen: wide windows switch to desktop, phones to mobile. Use the menu button on any page to jump around.</p>
   <a class="start" href="home.html">Start on the homepage</a>
+  <p class="lede" style="font-size:15px;color:var(--glass)">To force one version: add <b>?m=1</b> to a mobile link, or <b>?d=1</b> to a desktop link.</p>
 
   <h2>Sessions &amp; booking</h2>
   <div class="grid">
@@ -58,8 +62,10 @@ a.card span{font-size:14px;color:var(--glass);padding:0 14px;margin-top:-4px}
     <a class="card" href="about.html"><img src="assets/ccda15955a437b2589b96418a500e27d.jpg" alt=""><b>About Flavio</b><span>Story</span></a>
     <a class="card" href="hotels.html"><img src="assets/fafd0f495a5b63379cc7c156fa45292f.jpg" alt=""><b>Hotels &amp; surf houses</b><span>Partners</span></a>
     <a class="card" href="work-with-me.html"><img src="assets/500168095779e8ebd24f75e532b74fd7.jpg" alt=""><b>Work with me</b><span>Brands · events · films</span></a>
-    <a class="card" href="desktop.html"><img src="assets/5630f8b5b8346358dccf5bc4b9cc797f.jpg" alt=""><b>Home</b><span>Desktop</span></a>
-  </div>
+      </div>
+
+  <h2>Desktop versions</h2>
+  <div class="dl"><a href="desktop.html?d=1">Home</a><a href="d-solo.html?d=1">Solo</a><a href="d-couple.html?d=1">Couple</a><a href="d-friends.html?d=1">Friends</a><a href="d-prices.html?d=1">Prices</a><a href="d-booking.html?d=1">Book</a><a href="d-gift.html?d=1">Gift</a><a href="d-work.html?d=1">Work</a><a href="d-reels.html?d=1">Video reels</a><a href="d-photos.html?d=1">Find your photos</a><a href="d-weddings.html?d=1">Weddings</a><a href="d-about.html?d=1">About Flavio</a><a href="d-hotels.html?d=1">Hotels &amp; surf houses</a><a href="d-work-with-me.html?d=1">Work with me</a></div>
 
   <p class="note">Design mockup, not the live site. Surf forecast figures, the sample photo-day card and the voucher are example content; wedding images are placeholders. WhatsApp, Instagram and email links are not wired. Photography and film by Flavio Verde.</p>
 </div>
