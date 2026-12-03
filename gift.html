@@ -21,7 +21,7 @@ a{color:#eef3ef}a:hover{color:#ffffff}
 .fld select,.fld input{box-sizing:border-box;width:100%;min-height:52px;border-radius:14px;border:2px solid #0e2b22;background:transparent;color:#0e2b22;font:500 16px/1 Barlow,sans-serif;padding:0 14px}
 .fld textarea{box-sizing:border-box;width:100%;min-height:110px;border-radius:14px;border:2px solid #0e2b22;background:transparent;color:#0e2b22;font:500 16px/1.4 Barlow,sans-serif;padding:12px 14px;resize:vertical}
 .fld input::placeholder,.fld textarea::placeholder{color:rgba(20,58,45,.6)}
-.card{background:#194636;border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card{background:#194636;border-radius:24px;overflow:clip;text-decoration:none;display:flex;flex-direction:column}
 .card img{width:100%;height:400px;object-fit:cover;display:block}
 .pz{font:800 14px/1 "Unbounded",sans-serif;letter-spacing:-.01em}
 .pay{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(133,179,168,.55);font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#eef3ef}
@@ -33,11 +33,11 @@ header :is(h1,.p,.btn,.chip){animation:vmUp .9s cubic-bezier(.2,.7,.2,1) both}
 header .p{animation-delay:.12s}
 header :is(.btn,.chip){animation-delay:.24s}
 @supports (animation-timeline:view()){
-section :is(.h2,.h3,.p,.btn,.chip,.cap,.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) *),footer>*{animation:vmUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+section :is(.h2,.h3,.p,.btn,.chip,.cap,.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) *):not(:is(.rail,.th,.tbx) *),footer>*{animation:vmUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(2){animation-range:entry 6% entry 66%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(3){animation-range:entry 12% entry 72%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(4){animation-range:entry 18% entry 78%}
-section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) img):not([aria-hidden="true"]){animation:vmImg linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) img):not(:is(.rail,.th,.tbx) img):not([aria-hidden="true"]){animation:vmImg linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
 }
 @media (hover:hover){section :is(.card,.tile,.reel,.get,.step){transition:transform .25s cubic-bezier(.2,.7,.2,1)}section :is(.card,.tile,.reel,.get,.step):hover{transform:translateY(-4px)}}
 }
@@ -47,7 +47,7 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
 <script src="assets/morphdom-umd.min.js"></script>
 </head>
 <body>
-<div id="vm-root" style="width:100%;max-width:440px;margin:0 auto;min-height:100vh;background:#143a2d;color:#eef3ef;font-family:Barlow,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div id="vm-root" style="width:100%;max-width:440px;margin:0 auto;min-height:100vh;background:#143a2d;color:#eef3ef;font-family:Barlow,sans-serif;display:flex;flex-direction:column;overflow:clip">
 
   <header style="position:relative;height:680px;flex:none">
     <img data-slide="" src="assets/ed54767e9c3e3508103a09d560280acc.jpg" alt="Surfer making a peace sign on her board" class="slide">
@@ -69,7 +69,7 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
 
   <section style="flex:none;padding:64px 16px 0">
     <figure style="margin:0;display:flex;flex-direction:column;gap:22px">
-      <div style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 84px;border-radius:22px;overflow:hidden;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.35)">
+      <div style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 84px;border-radius:22px;overflow:clip;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.35)">
         <div style="background:#226843;padding:20px 18px 22px;display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
             <span style="display:flex;align-items:center;gap:8px"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="" aria-hidden="true" style="width:40px;height:40px"><span style="font:800 12px/1 'Unbounded',sans-serif">VERDEMARE</span></span>
@@ -120,7 +120,7 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
     </a>
   </section>
 
-  <section id="voucher" style="flex:none;position:relative;margin-top:80px;background:#e6782a;color:#0e2b22;border-radius:30px 30px 0 0;overflow:hidden">
+  <section id="voucher" style="flex:none;position:relative;margin-top:80px;background:#e6782a;color:#0e2b22;border-radius:30px 30px 0 0;overflow:clip">
     <canvas data-caustic="" class="wtr" aria-hidden="true"></canvas>
     <form style="position:relative;padding:44px 16px 44px;display:flex;flex-direction:column;gap:16px">
       <h2 class="h2" style="color:#0e2b22">Buy a gift voucher</h2>

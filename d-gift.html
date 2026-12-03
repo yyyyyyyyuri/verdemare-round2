@@ -29,7 +29,7 @@ a{color:#eef3ef}a:hover{color:#ffffff}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
 .gf{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);gap:48px;align-items:start}
 @media (max-width:960px){.gf{grid-template-columns:minmax(0,1fr)}}
-.card{background:#194636;border-radius:30px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card{background:#194636;border-radius:30px;overflow:clip;text-decoration:none;display:flex;flex-direction:column}
 .card img{width:100%;height:clamp(420px,40vw,580px);object-fit:cover;display:block}
 .pz{font:800 15px/1 "Unbounded",sans-serif;letter-spacing:-.01em}
 .pay{display:inline-flex;align-items:center;min-height:34px;padding:0 13px;border-radius:999px;border:1.5px solid rgba(133,179,168,.55);font:600 13px/1 "Barlow Semi Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#eef3ef}
@@ -45,11 +45,11 @@ header :is(h1,.p,.btn,.chip){animation:vmUp .9s cubic-bezier(.2,.7,.2,1) both}
 header .p{animation-delay:.12s}
 header :is(.btn,.chip){animation-delay:.24s}
 @supports (animation-timeline:view()){
-section :is(.h2,.h3,.p,.btn,.chip,.cap,.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) *),footer>*{animation:vmUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+section :is(.h2,.h3,.p,.btn,.chip,.cap,.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) *):not(:is(.rail,.th,.tbx) *),footer>*{animation:vmUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(2){animation-range:entry 6% entry 66%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(3){animation-range:entry 12% entry 72%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(4){animation-range:entry 18% entry 78%}
-section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) img):not([aria-hidden="true"]){animation:vmImg linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) img):not(:is(.rail,.th,.tbx) img):not([aria-hidden="true"]){animation:vmImg linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
 }
 @media (hover:hover){section :is(.card,.tile,.reel,.get,.step){transition:transform .25s cubic-bezier(.2,.7,.2,1)}section :is(.card,.tile,.reel,.get,.step):hover{transform:translateY(-4px)}}
 }
@@ -75,7 +75,7 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
       <p style="margin:0;font:500 18px/1 Barlow,sans-serif;color:#eef3ef">Photo from <span style="font:800 19px/1 'Unbounded',sans-serif;color:#e6782a">60€</span> · Video from <span style="font:800 19px/1 'Unbounded',sans-serif;color:#e6782a">100€</span></p>
       <a href="#voucher" class="btn" style="background:#e6782a;color:#0e2b22;align-self:flex-start">Buy a gift voucher</a>
       <figure style="margin:28px 0 0;display:flex;flex-direction:column;gap:22px;max-width:540px">
-        <div style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 96px;border-radius:24px;overflow:hidden;transform:rotate(-2deg);box-shadow:0 22px 48px rgba(0,0,0,.4)">
+        <div style="position:relative;display:grid;grid-template-columns:minmax(0,1fr) 96px;border-radius:24px;overflow:clip;transform:rotate(-2deg);box-shadow:0 22px 48px rgba(0,0,0,.4)">
           <div style="background:#226843;padding:24px 22px 26px;display:flex;flex-direction:column;gap:14px">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
               <span style="display:flex;align-items:center;gap:8px"><img src="assets/96aa5b72b07988c0d8d0ed90740b0344.png" alt="" aria-hidden="true" style="width:44px;height:44px"><span style="font:800 13px/1 'Unbounded',sans-serif">VERDEMARE</span></span>
@@ -133,7 +133,7 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
     </div>
   </section>
 
-  <section id="voucher" style="position:relative;margin-top:128px;background:#e6782a;color:#0e2b22;border-radius:44px 44px 0 0;overflow:hidden">
+  <section id="voucher" style="position:relative;margin-top:128px;background:#e6782a;color:#0e2b22;border-radius:44px 44px 0 0;overflow:clip">
     <canvas data-caustic="" class="wtr" aria-hidden="true"></canvas>
     <form class="wrap gf" style="position:relative;padding-top:96px;padding-bottom:96px;margin:0 auto">
       <div style="display:flex;flex-direction:column;gap:20px">

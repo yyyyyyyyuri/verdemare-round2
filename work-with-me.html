@@ -43,11 +43,11 @@ header :is(h1,.p,.btn,.chip){animation:vmUp .9s cubic-bezier(.2,.7,.2,1) both}
 header .p{animation-delay:.12s}
 header :is(.btn,.chip){animation-delay:.24s}
 @supports (animation-timeline:view()){
-section :is(.h2,.h3,.p,.btn,.chip,.cap,.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) *),footer>*{animation:vmUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+section :is(.h2,.h3,.p,.btn,.chip,.cap,.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) *):not(:is(.rail,.th,.tbx) *),footer>*{animation:vmUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(2){animation-range:entry 6% entry 66%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(3){animation-range:entry 12% entry 72%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(4){animation-range:entry 18% entry 78%}
-section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) img):not([aria-hidden="true"]){animation:vmImg linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) img):not(:is(.rail,.th,.tbx) img):not([aria-hidden="true"]){animation:vmImg linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
 }
 @media (hover:hover){section :is(.card,.tile,.reel,.get,.step){transition:transform .25s cubic-bezier(.2,.7,.2,1)}section :is(.card,.tile,.reel,.get,.step):hover{transform:translateY(-4px)}}
 }
@@ -57,7 +57,7 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
 <script src="assets/morphdom-umd.min.js"></script>
 </head>
 <body>
-<div id="vm-root" style="width:100%;max-width:440px;margin:0 auto;min-height:100vh;background:#143a2d;color:#eef3ef;font-family:Barlow,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div id="vm-root" style="width:100%;max-width:440px;margin:0 auto;min-height:100vh;background:#143a2d;color:#eef3ef;font-family:Barlow,sans-serif;display:flex;flex-direction:column;overflow:clip">
 
   <header style="position:relative;height:700px;flex:none">
     <img data-slide="" src="assets/7426d26484f3534ae13d2cea0e4443e1.jpg" alt="Bodyboarder inside a green tube, shot from the water" class="slide">
@@ -155,7 +155,7 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
     <div class="how"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6.2-7-11.5a7 7 0 0 1 14 0c0 5.3-7 11.5-7 11.5z" stroke="#eef3ef" stroke-width="2" stroke-linejoin="round" fill="none"></path><circle cx="12" cy="10" r="2.5" stroke="#eef3ef" stroke-width="2" fill="none"></circle></svg></span><span style="display:flex;flex-direction:column;gap:4px;padding-top:2px"><b style="font:700 19px/1.2 Barlow,sans-serif;color:#eef3ef">Based in Peniche</b><span style="font:400 16px/1.45 Barlow,sans-serif;color:#d6e2da">Available across Portugal and worldwide.</span></span></div>
   </section>
 
-  <section id="wwm-form" style="flex:none;position:relative;margin-top:96px;background:#e6782a;color:#0e2b22;border-radius:30px 30px 0 0;overflow:hidden">
+  <section id="wwm-form" style="flex:none;position:relative;margin-top:96px;background:#e6782a;color:#0e2b22;border-radius:30px 30px 0 0;overflow:clip">
     <canvas data-caustic="" class="wtr" aria-hidden="true"></canvas>
     <form style="position:relative;padding:44px 16px 44px;display:flex;flex-direction:column;gap:16px">
       <h2 class="h2" style="color:#0e2b22">Tell me about your project</h2>

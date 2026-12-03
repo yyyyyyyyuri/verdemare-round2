@@ -33,11 +33,11 @@ header :is(h1,.p,.btn,.chip){animation:vmUp .9s cubic-bezier(.2,.7,.2,1) both}
 header .p{animation-delay:.12s}
 header :is(.btn,.chip){animation-delay:.24s}
 @supports (animation-timeline:view()){
-section :is(.h2,.h3,.p,.btn,.chip,.cap,.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) *),footer>*{animation:vmUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+section :is(.h2,.h3,.p,.btn,.chip,.cap,.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) *):not(:is(.rail,.th,.tbx) *),footer>*{animation:vmUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(2){animation-range:entry 6% entry 66%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(3){animation-range:entry 12% entry 72%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(4){animation-range:entry 18% entry 78%}
-section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) img):not([aria-hidden="true"]){animation:vmImg linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) img):not(:is(.rail,.th,.tbx) img):not([aria-hidden="true"]){animation:vmImg linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
 }
 @media (hover:hover){section :is(.card,.tile,.reel,.get,.step){transition:transform .25s cubic-bezier(.2,.7,.2,1)}section :is(.card,.tile,.reel,.get,.step):hover{transform:translateY(-4px)}}
 }
@@ -47,7 +47,7 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
 <script src="assets/morphdom-umd.min.js"></script>
 </head>
 <body>
-<div id="vm-root" style="width:100%;max-width:440px;margin:0 auto;min-height:100vh;background:#143a2d;color:#eef3ef;font-family:Barlow,sans-serif;display:flex;flex-direction:column;overflow:hidden">
+<div id="vm-root" style="width:100%;max-width:440px;margin:0 auto;min-height:100vh;background:#143a2d;color:#eef3ef;font-family:Barlow,sans-serif;display:flex;flex-direction:column;overflow:clip">
 
   <header style="position:relative;height:740px;flex:none">
     <img data-slide="" src="assets/7426d26484f3534ae13d2cea0e4443e1.jpg" alt="Bodyboarder inside a green tube, shot from the water" class="slide">
@@ -67,25 +67,25 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
       <p class="p" style="color:#eef3ef">In-water photo and video in Peniche. From 60€.</p>
       <div style="display:flex;gap:10px;align-items:center"><a href="booking.html" class="btn" style="background:#e6782a;color:#0e2b22">Book your session</a><a href="prices.html" style="font:600 15px/1 'Barlow Semi Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid #e6782a;padding-bottom:4px">Prices</a></div>
     </div>
-    <div style="position:absolute;right:16px;top:84px;width:100px;height:100px;z-index:2;overflow:hidden;border-radius:50%">
+    <div style="position:absolute;right:16px;top:84px;width:100px;height:100px;z-index:2;overflow:clip;border-radius:50%">
       
       
     </div>
   </header>
 
-  <section style="flex:none;position:relative;margin-top:28px;background:#e6782a;border-radius:30px 30px 0 0;overflow:hidden">
+  <section style="flex:none;position:relative;margin-top:28px;background:#e6782a;border-radius:30px 30px 0 0;overflow:clip">
     <canvas data-caustic="" class="wtr" aria-hidden="true"></canvas>
     <div style="position:relative;padding:48px 16px 44px;display:flex;flex-direction:column;gap:18px">
       <h2 class="h2" style="color:#0e2b22">Who's paddling out?</h2>
-      <a href="solo.html" style="background:#143a2d;border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column">
+      <a href="solo.html" style="background:#143a2d;border-radius:24px;overflow:clip;text-decoration:none;display:flex;flex-direction:column">
         <img src="assets/23174d0b694ba97830fff5faa1511364.jpg" alt="Solo surfer riding toward the camera" style="width:100%;height:400px;object-fit:cover">
         <div style="padding:18px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 26px/1 'Unbounded',sans-serif;text-transform:uppercase">Solo</span><span class="price" style="color:#e6782a">from 60€</span></div><p class="p" style="font-size:16px">One surfer, every wave.</p><span style="font:600 14px/1.35 'Barlow Semi Condensed',sans-serif;color:#a3c9bf">Photo 60€ · Video 100€</span></div>
       </a>
-      <a href="couple.html" style="background:#143a2d;border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column">
+      <a href="couple.html" style="background:#143a2d;border-radius:24px;overflow:clip;text-decoration:none;display:flex;flex-direction:column">
         <img src="assets/ce6a925d10b92ee9437b9d80bc1f7baa.jpg" alt="Two surfers laughing together in the water" style="width:100%;height:400px;object-fit:cover;object-position:55% 50%">
         <div style="padding:18px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 26px/1 'Unbounded',sans-serif;text-transform:uppercase">Couple</span><span class="price" style="color:#e6782a">from 90€</span></div><p class="p" style="font-size:16px">Two surfers, one session.</p><span style="font:600 14px/1.35 'Barlow Semi Condensed',sans-serif;color:#a3c9bf">Photo 90€ (45€ each) · Video 140€ (70€ each)</span></div>
       </a>
-      <a href="friends.html" style="background:#143a2d;border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column">
+      <a href="friends.html" style="background:#143a2d;border-radius:24px;overflow:clip;text-decoration:none;display:flex;flex-direction:column">
         <img src="assets/2b94186b5746ec3104fca005476e89ac.jpg" alt="Four friends sitting on their boards in the lineup" style="width:100%;height:400px;object-fit:cover;object-position:40% 50%">
         <div style="padding:18px;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font:800 26px/1 'Unbounded',sans-serif;text-transform:uppercase">Friends</span><span class="price" style="color:#e6782a">from 120€</span></div><p class="p" style="font-size:16px">Up to four surfers.</p><span style="font:600 14px/1.35 'Barlow Semi Condensed',sans-serif;color:#a3c9bf">Photo 120–150€ (from 37.50€ each) · Video 180–220€ (from 55€ each)</span></div>
       </a>
@@ -187,7 +187,7 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
 
   
 
-  <a href="work.html" aria-label="See my work" style="flex:none;position:relative;display:block;margin-top:88px;height:640px;overflow:hidden;text-decoration:none">
+  <a href="work.html" aria-label="See my work" style="flex:none;position:relative;display:block;margin-top:88px;height:640px;overflow:clip;text-decoration:none">
     <img data-slide="" src="assets/4593de1ec4e476aefb572cfd397ee1f3.jpg" alt="Barrel from inside" class="slide">
     <img data-slide="" src="assets/4b138a18cefb66d1cd1cc7c4b189fc65.jpg" alt="Black and white portrait of a surfer smiling" class="slide" style="opacity:0">
     <img data-slide="" src="assets/4564c0545248a2f5a16891da5e67429b.jpg" alt="Surfer at golden hour" class="slide" style="opacity:0">
@@ -201,7 +201,7 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
     </div>
   </a>
 
-  <section style="flex:none;margin:72px 16px 0;border-radius:24px;overflow:hidden;background:#226843;display:flex;flex-direction:column">
+  <section style="flex:none;margin:72px 16px 0;border-radius:24px;overflow:clip;background:#226843;display:flex;flex-direction:column">
     <img src="assets/fafd0f495a5b63379cc7c156fa45292f.jpg" alt="Hotel guests surfing together" style="width:100%;height:220px;object-fit:cover">
     <div style="padding:20px 18px 22px;display:flex;flex-direction:column;gap:12px">
       <span style="font:800 17px/1.15 'Unbounded',sans-serif;text-transform:uppercase">For hotels &amp; surf houses</span>

@@ -30,7 +30,7 @@ a{color:#eef3ef}a:hover{color:#ffffff}
 .rail img{flex:none;width:clamp(280px,30vw,440px);height:clamp(420px,44vw,640px);object-fit:cover;border-radius:28px;scroll-snap-align:start}
 .wtr{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
 .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card{background:#143a2d;border-radius:30px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.card{background:#143a2d;border-radius:30px;overflow:clip;text-decoration:none;display:flex;flex-direction:column}
 .card img{width:100%;height:clamp(380px,38vw,560px);object-fit:cover}
 .step{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:22px;background:#194636}
 .step span{width:44px;height:44px;border-radius:50%;background:#226843;display:grid;place-items:center;font:800 16px/1 "Unbounded",sans-serif}
@@ -44,11 +44,11 @@ header :is(h1,.p,.btn,.chip){animation:vmUp .9s cubic-bezier(.2,.7,.2,1) both}
 header .p{animation-delay:.12s}
 header :is(.btn,.chip){animation-delay:.24s}
 @supports (animation-timeline:view()){
-section :is(.h2,.h3,.p,.btn,.chip,.cap,.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) *),footer>*{animation:vmUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+section :is(.h2,.h3,.p,.btn,.chip,.cap,.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) *):not(:is(.rail,.th,.tbx) *),footer>*{animation:vmUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(2){animation-range:entry 6% entry 66%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(3){animation-range:entry 12% entry 72%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(4){animation-range:entry 18% entry 78%}
-section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) img):not([aria-hidden="true"]){animation:vmImg linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) img):not(:is(.rail,.th,.tbx) img):not([aria-hidden="true"]){animation:vmImg linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
 }
 @media (hover:hover){section :is(.card,.tile,.reel,.get,.step){transition:transform .25s cubic-bezier(.2,.7,.2,1)}section :is(.card,.tile,.reel,.get,.step):hover{transform:translateY(-4px)}}
 }
@@ -83,7 +83,7 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
     </div>
   </header>
 
-  <section style="position:relative;margin-top:56px;background:#e6782a;border-radius:44px 44px 0 0;overflow:hidden">
+  <section style="position:relative;margin-top:56px;background:#e6782a;border-radius:44px 44px 0 0;overflow:clip">
     <canvas data-caustic="" class="wtr" aria-hidden="true"></canvas>
     <div class="wrap" style="position:relative;padding-top:96px;padding-bottom:96px;display:flex;flex-direction:column;gap:40px">
       <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
@@ -177,7 +177,7 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
   </section>
 
   <section class="wrap" style="padding-top:96px;padding-bottom:128px">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));border-radius:32px;overflow:hidden;background:#226843">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));border-radius:32px;overflow:clip;background:#226843">
       <img src="assets/fafd0f495a5b63379cc7c156fa45292f.jpg" alt="Hotel guests surfing together" style="width:100%;height:100%;min-height:380px;object-fit:cover">
       <div style="padding:48px;display:flex;flex-direction:column;gap:18px;justify-content:center">
         <span style="font:800 26px/1.1 'Unbounded',sans-serif;text-transform:uppercase">For hotels &amp; surf houses</span>

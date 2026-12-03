@@ -23,7 +23,7 @@ a{color:#eef3ef}a:hover{color:#ffffff}
 .wtr{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
 .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:6px}
-.tile{position:relative;display:block;height:clamp(560px,46vw,680px);overflow:hidden;text-decoration:none;color:#eef3ef}
+.tile{position:relative;display:block;height:clamp(560px,46vw,680px);overflow:clip;text-decoration:none;color:#eef3ef}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .tile:hover img{transform:scale(1.03)}
 .tile .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,58,45,0) 0%,rgba(20,58,45,0) 42%,rgba(20,58,45,.9) 100%)}
@@ -42,11 +42,11 @@ header :is(h1,.p,.btn,.chip){animation:vmUp .9s cubic-bezier(.2,.7,.2,1) both}
 header .p{animation-delay:.12s}
 header :is(.btn,.chip){animation-delay:.24s}
 @supports (animation-timeline:view()){
-section :is(.h2,.h3,.p,.btn,.chip,.cap,.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) *),footer>*{animation:vmUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+section :is(.h2,.h3,.p,.btn,.chip,.cap,.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) *):not(:is(.rail,.th,.tbx) *),footer>*{animation:vmUp linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(2){animation-range:entry 6% entry 66%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(3){animation-range:entry 12% entry 72%}
 section :is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details):nth-child(4){animation-range:entry 18% entry 78%}
-section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) img):not([aria-hidden="true"]){animation:vmImg linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.row,.ln,details) img):not(:is(.rail,.th,.tbx) img):not([aria-hidden="true"]){animation:vmImg linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
 }
 @media (hover:hover){section :is(.card,.tile,.reel,.get,.step){transition:transform .25s cubic-bezier(.2,.7,.2,1)}section :is(.card,.tile,.reel,.get,.step):hover{transform:translateY(-4px)}}
 }
@@ -138,7 +138,7 @@ section img:not(.slide):not(:is(.card,.tile,.reel,.ph,.get,.opt,.step,.ben,.tl,.
     </a>
   </nav>
 
-  <section style="position:relative;margin-top:128px;background:#e6782a;color:#0e2b22;border-radius:44px 44px 0 0;overflow:hidden">
+  <section style="position:relative;margin-top:128px;background:#e6782a;color:#0e2b22;border-radius:44px 44px 0 0;overflow:clip">
     <canvas data-caustic="" class="wtr" aria-hidden="true"></canvas>
     <div class="wrap" style="position:relative;padding-top:96px;padding-bottom:96px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:56px;align-items:center">
       <img src="assets/ccda15955a437b2589b96418a500e27d.jpg" alt="Flavio walking out of the sea with his camera in its water housing" style="width:100%;height:620px;object-fit:cover;object-position:60% 50%;border-radius:32px">
